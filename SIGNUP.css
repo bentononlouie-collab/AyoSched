@@ -655,7 +655,7 @@ input:-webkit-autofill:focus{
     .card {
         width: calc(100% - 30px);
         padding: 18px;
-        margin-top: 70px;
+        margin-top: 50px;
     }
 
     .LOGO{
