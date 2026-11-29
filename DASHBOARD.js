@@ -1089,6 +1089,15 @@ const goodName = document.getElementById("goodName");
         const first = localStorage.getItem("firstName") || (localStorage.getItem("full_name") || localStorage.getItem("fullName") || "").split(" ")[0];
             goodName.textContent = first || "User";
     }
+    // Display logged-in user's role
+const roleDisplay = document.getElementById("role");
+
+if(roleDisplay){
+    const userRole = localStorage.getItem("role") || "Student";
+
+    roleDisplay.textContent =
+        userRole.charAt(0).toUpperCase() + userRole.slice(1);
+}
 
     // Load schedule types based on selected category
 const scheduleCategorySelect = document.getElementById("scheduleCategory");
