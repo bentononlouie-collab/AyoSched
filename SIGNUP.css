@@ -663,14 +663,22 @@ input:-webkit-autofill:focus{
         left: 18px;
     }
 
-    .LOGIN-TITLE1,
-    .LOGIN-TITLE2 {
-        font-size: 19px;
-        left: 18px;
+    .LOGIN-TITLE1{
+        display: block;
+        position: absolute;
+        top: 28px;
+        left: 70px;
+        font-size: 22px;
+        margin: 0;
     }
 
-    .LOGIN-TITLE2 {
-        margin-left: 75px;
+    .LOGIN-TITLE2{
+        display: block;
+        position: absolute;
+        top: 28px;
+        left: 115px;
+        font-size: 22px;
+        margin: 0;
     }
 
     .card h2 {
