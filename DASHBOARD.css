@@ -781,13 +781,14 @@ body{
     bottom: 3px;
     font-size: 15px;
     margin: 0;
+    color: white;
 }
 
 .TIME-ACTIVITY {
     position: absolute;
     left: 15px;
     bottom: 25px;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: bold;
     color: white;
     margin: 0;
