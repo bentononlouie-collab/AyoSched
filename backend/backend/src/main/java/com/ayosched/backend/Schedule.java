@@ -186,57 +186,66 @@ public void init(){
             return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/api/student/schedules")
+   
+@GetMapping("/api/student/schedules")
 public List<Map<String, Object>> getSchedules(@RequestParam Long studentId) {
 
     String sql = "SELECT id, subject_name AS \"subjectName\", instructor, location, day, " +
-            "schedule_date AS \"scheduleDate\", " + 
+            "schedule_date AS \"scheduleDate\", " +
             "schedule_type AS \"scheduleType\", " +
             "start_time AS \"startTime\", end_time AS \"endTime\", notes, priority, category, description, " +
             "false AS \"mutedToday\" " +
-            "FROM schedules WHERE student_id = ? AND schedule_date >= CURRENT_DATE " + "ORDER BY schedule_date, start_time";
+            "FROM schedules WHERE student_id = ? AND schedule_date >= CURRENT_DATE " +
+            "ORDER BY schedule_date, start_time";
 
     List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, studentId);
 
     List<Algorithm.ScheduleEntry> schedules = new ArrayList<>();
 
-    for(Map<String, Object> row : rows){
-        java.sql.Date sqlDate = (java.sql.Date) row.get("schedule_date");
-        LocalDate scheduleDate = sqlDate == null ? null : sqlDate.toLocalDate();
+    for (Map<String, Object> row : rows) {
+
+        java.sql.Date sqlDate = (java.sql.Date) row.get("scheduleDate");
+
+        LocalDate scheduleDate = sqlDate == null
+                ? null
+                : sqlDate.toLocalDate();
+
         schedules.add(new Algorithm.ScheduleEntry(
-            ((Number) row.get("id")).longValue(),
-            (String) row.get("subjectName"),
-            (String) row.get("day"),
-            scheduleDate,
-            ((java.sql.Time) row.get("startTime")).toLocalTime(),
-            ((java.sql.Time) row.get("endTime")).toLocalTime(),
-            (String) row.get("scheduleType"),
-            (String) row.get("category")
+                ((Number) row.get("id")).longValue(),
+                (String) row.get("subjectName"),
+                (String) row.get("day"),
+                scheduleDate,
+                ((java.sql.Time) row.get("startTime")).toLocalTime(),
+                ((java.sql.Time) row.get("endTime")).toLocalTime(),
+                (String) row.get("scheduleType"),
+                (String) row.get("category")
         ));
     }
 
     Algorithm algorithm = new Algorithm();
+
     algorithm.findConflicts(schedules, loadPriorityMap());
 
     Map<Long, Algorithm.ScheduleEntry> scheduleMap = new HashMap<>();
 
-    for(Algorithm.ScheduleEntry s : schedules){
+    for (Algorithm.ScheduleEntry s : schedules) {
         scheduleMap.put(s.id, s);
     }
 
-    for(Map<String, Object> row : rows){
+    for (Map<String, Object> row : rows) {
 
         Long id = ((Number) row.get("id")).longValue();
+
         Algorithm.ScheduleEntry s = scheduleMap.get(id);
 
-        if(s != null){
-            row.put("priority", s.priority);
+        if (s != null) {
             row.put("priorityRank", s.priorityRank);
         }
     }
 
     return rows;
 }
+
 
     @GetMapping("/api/student/schedules/upcoming")
 public List<Map<String, Object>> getUpcoming(
