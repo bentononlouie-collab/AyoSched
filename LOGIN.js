@@ -41,7 +41,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
     showLoginLoading();
 
     try {
-        const response = await fetch("http://127.0.0.1:8080/api/admin/login", {
+        const response = await fetch("https://ayosched.onrender.com/api/admin/login", {
             method: "POST",
             credentials: "include",
             headers: {

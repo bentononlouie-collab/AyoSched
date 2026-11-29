@@ -31,7 +31,7 @@ document.getElementById("scheduleForm").addEventListener("submit", async functio
         }
 
         try{
-            const response = await fetch("http://127.0.0.1:8080/api/student/schedules", {
+            const response = await fetch("https://ayosched.onrender.com/api/student/schedules", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -98,7 +98,7 @@ async function checkScheduleConflicts(){
     const studentId = localStorage.getItem("studentId");
 
         try{
-            const response = await fetch(`http://127.0.0.1:8080/api/student/schedules/conflicts?studentId=${studentId}`, {
+            const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/conflicts?studentId=${studentId}`, {
                 credentials: 'include'
             });
                 if(!response.ok){
@@ -159,7 +159,7 @@ async function loadStudentSchedules() {
         }
 
         try{
-            const response = await fetch("http://127.0.0.1:8080/api/student/schedules?studentId=" + studentId, {
+            const response = await fetch("https://ayosched.onrender.com/api/student/schedules?studentId=" + studentId, {
                 credentials: 'include'
             });
 
@@ -351,7 +351,7 @@ async function loadNotifications(){
     if(!studentId) return;
 
     try{
-        const response = await fetch(`http://127.0.0.1:8080/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`, {
+        const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`, {
             credentials: 'include'
         });
         if(!response.ok) return;
@@ -458,7 +458,7 @@ function closeConflictCard(){
 }
 
 async function moveSchedule(id, slot){
-    const res = await fetch(`http://127.0.0.1:8080/api/student/schedules/${id}/time`, {
+    const res = await fetch(`https://ayosched.onrender.com/api/student/schedules/${id}/time`, {
         method: "PUT",
         headers: {"Content-Type": "application/json"},
         credentials: 'include',
@@ -495,7 +495,7 @@ async function showConflictCard(pair, recommendedId){
     try {
 
         const res = await fetch(
-            `http://127.0.0.1:8080/api/student/schedules/free-slots?studentId=${studentId}&day=${encodeURIComponent(s.day)}&minutes=${minutes}&excludeId=${s.id}`,
+            `https://ayosched.onrender.com/api/student/schedules/free-slots?studentId=${studentId}&day=${encodeURIComponent(s.day)}&minutes=${minutes}&excludeId=${s.id}`,
             { credentials: 'include' }
         );
 
@@ -694,7 +694,7 @@ async function muteSchedule(scheduleId){
         }
 
         try{
-            const response = await fetch(`http://127.0.0.1:8080/api/student/schedules/${scheduleId}/mute?studentId=${studentId}`, {
+            const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/${scheduleId}/mute?studentId=${studentId}`, {
                 method: "POST",
                 credentials: 'include'
             });
@@ -718,7 +718,7 @@ async function deleteSchedule(scheduleId) {
         }
 
         try{
-            const response = await fetch(`http://127.0.0.1:8080/api/student/schedules/${scheduleId}?studentId=${studentId}`,{
+            const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/${scheduleId}?studentId=${studentId}`,{
                 method: "DELETE",
                 credentials: 'include'
             });
@@ -783,7 +783,7 @@ let stSaved = {name: "", email: ""};
     }
 
     try {
-        const response = await fetch("http://127.0.0.1:8080/api/student/profile", {
+        const response = await fetch("https://ayosched.onrender.com/api/student/profile", {
             method: "PUT",
             credentials: "include",
             headers: {
@@ -846,7 +846,7 @@ let stSaved = {name: "", email: ""};
 
             reader.onload = async () => {
                 try {
-                    const response = await fetch("http://127.0.0.1:8080/api/student/photo", {
+                    const response = await fetch("https://ayosched.onrender.com/api/student/photo", {
                         method: "PUT",
                         credentials: "include",
                         headers: {
@@ -906,7 +906,7 @@ let stSaved = {name: "", email: ""};
         return fail("New password must be different from the current one.");
 
     try {
-        const response = await fetch("http://127.0.0.1:8080/api/student/password", {
+        const response = await fetch("https://ayosched.onrender.com/api/student/password", {
             method: "PUT",
             credentials: "include",
             headers: {
@@ -939,7 +939,7 @@ let stSaved = {name: "", email: ""};
 
 async function loadProfilePhoto() {
     try {
-        const response = await fetch("http://127.0.0.1:8080/api/student/photo", {
+        const response = await fetch("https://ayosched.onrender.com/api/student/photo", {
             credentials: "include"
         });
 
@@ -1041,7 +1041,7 @@ async function loadScheduleTypes() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:8080/api/admin/priorities"
+            "https://ayosched.onrender.com/api/admin/priorities"
         );
 
         if (!response.ok) {

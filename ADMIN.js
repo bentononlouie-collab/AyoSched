@@ -103,7 +103,7 @@ avatarInput.addEventListener('change', () => {
     reader.readAsDataURL(file);
 });
 
-const API = 'http://127.0.0.1:8080/api/admin';
+const API = 'https://ayosched.onrender.com/api/admin';
 
 const adminName = localStorage.getItem('fullName') || localStorage.getItem('full_name') || 'Admin';
 const adminRole = localStorage.getItem('role') || 'Admin';
@@ -201,7 +201,7 @@ document.getElementById('SaveBtn').addEventListener('click', async () => {
 })();
 
 //Priority
-const priorityAPI = 'http://127.0.0.1:8080/api/admin/priorities';
+const priorityAPI = 'https://ayosched.onrender.com/api/admin/priorities';
 
 const scheduleTypeInput = document.getElementById('scheduleType');
 const priorityLevelInput = document.getElementById('priorityLevel');
@@ -357,7 +357,7 @@ async function deletePriority(id) {
 loadPriorities();
 
 // --- Category Management ---
-const categoryAPI = 'http://127.0.0.1:8080/api/admin/categories';
+const categoryAPI = 'https://ayosched.onrender.com/api/admin/categories';
 
 const catNameInput = document.getElementById('catName');
 const catTypeInput = document.getElementById('catType');
@@ -424,7 +424,7 @@ catCancelBtn?.addEventListener('click', () => {
 });
 
 // --- Schedule Time Management ---
-const scheduleTimeAPI = 'http://127.0.0.1:8080/api/admin/schedule-times';
+const scheduleTimeAPI = 'https://ayosched.onrender.com/api/admin/schedule-times';
 
 const stCategoryInput = document.getElementById('stCategory');
 const stLabelInput = document.getElementById('stLabel');
