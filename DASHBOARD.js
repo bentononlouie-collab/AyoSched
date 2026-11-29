@@ -203,20 +203,32 @@ function displaySchedules(selectedDay = "all", selectedDate = null){
 
     let filteredSchedules;
 
+// Convert dates into a consistent YYYY-MM-DD format
+function getDateKey(date){
+    if(!date) return "";
+
+    return String(date).slice(0, 10);
+}
+
+const todayKey =
+    `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
 if(selectedDate){
-    // Show ONLY schedules matching the selected date
+
+    // Show only schedules on the selected calendar date
     filteredSchedules = allSchedules.filter(schedule =>
-        schedule.scheduleDate === selectedDate
+        getDateKey(schedule.scheduleDate) === selectedDate
     );
+
 } else {
-    // Normal dashboard view: show upcoming schedules
+
+    // Normal dashboard: show all upcoming schedules
     filteredSchedules = allSchedules.filter(schedule => {
-        if(!schedule.scheduleDate) return false;
+        const scheduleDate = getDateKey(schedule.scheduleDate);
 
-        const scheduleDate = new Date(schedule.scheduleDate + "T00:00:00");
-
-        return scheduleDate >= today;
+        return scheduleDate && scheduleDate >= todayKey;
     });
+
 }
 
     if(selectedDay !== "all"){
@@ -238,7 +250,9 @@ if(selectedDate){
         scheduleDisplay.innerHTML = `
             <div class="EMPTY">
                 <i class="fa-regular fa-calendar-check"></i>
-                <h2 class="NOTES">No Upcoming Schedules</h2>
+                <h2 class="NOTES">
+    ${selectedDate ? "No Schedules on This Date" : "No Upcoming Schedules"}
+</h2>
                 <p class="NOTES1">Add a schedule to see it here.</p>
             </div>
         `;
