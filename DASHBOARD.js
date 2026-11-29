@@ -631,34 +631,137 @@ async function showConflictCard(pair, recommendedId){
         const overlay = document.createElement("div");
         overlay.id = "conflictOverlay";
 
-        overlay.innerHTML = `
-            <div class="conflict-card">
+       
+overlay.innerHTML = `
+    <div class="conflict-card">
 
-                <h3>Schedule Conflict</h3>
-
-                <p>
-                    Recommended to reconsider:
-                    <b>${s.subjectName}</b>
-                </p>
-
-                <p>
-                    <b>${s.subjectName}</b> overlaps
-                    <b>${other.subjectName}</b>
-                    (${formatTime(other.startTime)} -
-                    ${formatTime(other.endTime)}).
-                </p>
-
-                <p>Available time slots:</p>
-
-                <div id="slotList"></div>
-                <div class="manual-time-section"><p><b>Or enter your preferred time:</b></p><label>Start Time</label><input type="time"id="manualStartTime"><label>End Time</label><input type="time"id="manualEndTime"><button id="manualTimeSave" type="button">Save Custom Time</button></div>
-
-                <button id="conflictKeep" type="button">
-                    Keep as is
-                </button>
-
+        <!-- HEADER -->
+        <div class="conflict-header">
+            <div class="conflict-header-icon">
+                <i class="fa-solid fa-calendar-xmark"></i>
             </div>
-        `;
+
+            <div class="conflict-header-text">
+                <h3>Schedule Conflict</h3>
+                <p>Two activities are scheduled at overlapping times.</p>
+            </div>
+
+            <span class="conflict-status">Conflict Detected</span>
+        </div>
+
+        <div class="conflict-divider"></div>
+
+        <!-- RECOMMENDATION -->
+        <div class="conflict-section">
+            <div class="conflict-section-title">
+                <i class="fa-solid fa-lightbulb"></i>
+                Recommended to Reconsider
+            </div>
+
+            <div class="conflict-recommended">
+                <div class="conflict-recommended-info">
+                    <span class="conflict-small-label">SUGGESTED SCHEDULE</span>
+                    <h4>${s.subjectName}</h4>
+                    <p>
+                        <i class="fa-regular fa-clock"></i>
+                        ${formatTime(s.startTime)} - ${formatTime(s.endTime)}
+                    </p>
+                    <p>
+                        <i class="fa-regular fa-calendar"></i>
+                        ${s.day}
+                    </p>
+                </div>
+
+                <div class="conflict-recommended-icon">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONFLICT DETAILS -->
+        <div class="conflict-section">
+            <div class="conflict-section-title">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Conflicting Schedule
+            </div>
+
+            <div class="conflict-details">
+                <div class="conflict-subject">
+                    <span class="conflict-dot"></span>
+                    <div>
+                        <strong>${s.subjectName}</strong>
+                        <small>${formatTime(s.startTime)} - ${formatTime(s.endTime)}</small>
+                    </div>
+                </div>
+
+                <div class="conflict-overlap-line">
+                    <span>OVERLAPS WITH</span>
+                </div>
+
+                <div class="conflict-subject">
+                    <span class="conflict-dot second"></span>
+                    <div>
+                        <strong>${other.subjectName}</strong>
+                        <small>${formatTime(other.startTime)} - ${formatTime(other.endTime)}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AVAILABLE TIME SLOTS -->
+        <div class="conflict-section">
+            <div class="conflict-section-title">
+                <i class="fa-regular fa-clock"></i>
+                Available Time Slots
+            </div>
+
+            <p class="conflict-description">
+                Choose an available time to reschedule
+                <strong>${s.subjectName}</strong>.
+            </p>
+
+            <div id="slotList" class="conflict-slot-list"></div>
+        </div>
+
+        <!-- MANUAL TIME -->
+        <div class="conflict-manual">
+            <div class="conflict-section-title">
+                <i class="fa-solid fa-sliders"></i>
+                Custom Schedule
+            </div>
+
+            <p class="conflict-description">
+                Prefer another time? Enter your preferred schedule below.
+            </p>
+
+            <div class="conflict-time-inputs">
+                <div>
+                    <label for="manualStartTime">Start Time</label>
+                    <input type="time" id="manualStartTime">
+                </div>
+
+                <div>
+                    <label for="manualEndTime">End Time</label>
+                    <input type="time" id="manualEndTime">
+                </div>
+            </div>
+
+            <button id="manualTimeSave" class="conflict-save-btn" type="button">
+                <i class="fa-solid fa-check"></i>
+                Save Custom Time
+            </button>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="conflict-footer">
+            <button id="conflictKeep" class="conflict-keep-btn" type="button">
+                Keep Current Schedule
+            </button>
+        </div>
+
+    </div>
+`;
+
 
         document.body.appendChild(overlay);
 
