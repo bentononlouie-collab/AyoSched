@@ -55,7 +55,9 @@ document.getElementById("scheduleForm").addEventListener("submit", async functio
                 if(response.ok){
                     alert(result.message);
                     document.getElementById("scheduleForm").reset();
-                    checkScheduleConflicts();
+
+await loadStudentSchedules();
+checkScheduleConflicts();
                 }else{
                     alert(result.message);
                 }
@@ -437,6 +439,74 @@ document.addEventListener("click", (e) => {
 notificationInterval = setInterval(loadNotifications, 60000);
 loadNotifications();
 
+
+function updateDeadlineCard() {
+    const deadlineEl = document.getElementById("nextDeadline");
+    const projectEl = document.getElementById("nextProj");
+
+    if (!deadlineEl || !projectEl) return;
+
+    const now = new Date();
+
+    // Only Assignment and Project schedules
+    const upcomingDeadlines = allSchedules
+        .filter(schedule => {
+            const type = String(schedule.scheduleType || "")
+                .trim()
+                .toLowerCase();
+
+            if (type !== "assignment" && type !== "project") {
+                return false;
+            }
+
+            if (!schedule.scheduleDate || !schedule.startTime) {
+                return false;
+            }
+
+            const [year, month, day] = schedule.scheduleDate
+                .slice(0, 10)
+                .split("-")
+                .map(Number);
+
+            const [hour, minute] = schedule.startTime
+                .split(":")
+                .map(Number);
+
+            const deadlineDate = new Date(
+                year,
+                month - 1,
+                day,
+                hour,
+                minute
+            );
+
+            // Only show future schedules
+            return deadlineDate > now;
+        })
+        .sort((a, b) => {
+            const dateA = new Date(
+                `${a.scheduleDate.slice(0, 10)}T${a.startTime}`
+            );
+
+            const dateB = new Date(
+                `${b.scheduleDate.slice(0, 10)}T${b.startTime}`
+            );
+
+            return dateA - dateB;
+        });
+
+    if (upcomingDeadlines.length === 0) {
+        deadlineEl.textContent = "--";
+        projectEl.textContent = "--";
+        return;
+    }
+
+    const next = upcomingDeadlines[0];
+
+    deadlineEl.textContent = formatTime(next.startTime);
+    projectEl.textContent = next.subjectName || "--";
+}
+
 function updateStats() {
     const total = new Set(allSchedules.map(s => (s.subjectName || "").trim().toLowerCase()).filter(Boolean)).size;
     const el = document.getElementById("totalSubjects");
@@ -476,6 +546,7 @@ if(activityEl){
         : "--";
 }
 }
+updateDeadlineCard();
 
 function toMinutes(t){
     const [h, m] = t.split(":");
