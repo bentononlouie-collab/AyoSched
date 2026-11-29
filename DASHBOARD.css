@@ -2266,3 +2266,228 @@ input:-webkit-autofill:focus{
 
 }
 
+/* ==========================================
+   DESKTOP RESPONSIVENESS
+   Preserve the original layout and positions
+========================================== */
+
+@media screen and (min-width: 1101px) {
+
+    /* RESPONSIVE SUMMARY CARDS */
+    :root {
+        --summary-width: clamp(170px, 17.36vw, 250px);
+        --summary-gap: 15px;
+    }
+
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        width: var(--summary-width);
+        height: 120px;
+    }
+
+    /* Preserve original card arrangement */
+
+    .NEXT-CLASS {
+        right: 15px;
+    }
+
+    .DEADLINE {
+        right: calc(15px + var(--summary-width) + var(--summary-gap));
+    }
+
+    .CLASS-TODAY {
+        right: calc(
+            15px +
+            (var(--summary-width) + var(--summary-gap)) * 2
+        );
+    }
+
+    .REMAIN-SUBJECT {
+        right: calc(
+            15px +
+            (var(--summary-width) + var(--summary-gap)) * 3
+        );
+    }
+
+    /* MAIN CALENDAR */
+
+    .MAIN {
+        width: min(1100px, calc(100vw - 430px));
+        height: 500px;
+        left: 10px;
+        bottom: 10px;
+    }
+
+    /* ADD SCHEDULE PANEL */
+
+    .ADD {
+        width: min(400px, 28vw);
+        height: 500px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    /* GREETING */
+
+    .GREETING {
+        max-width: calc(100vw - 40px);
+    }
+
+    /* WEEKDAY BUTTONS */
+
+    .MAIN .MONDAY,
+    .MAIN .TUESDAY,
+    .MAIN .WEDNESDAY,
+    .MAIN .THURSDAY,
+    .MAIN .FRIDAY,
+    .MAIN .SATURDAY {
+        width: clamp(90px, 10vw, 140px);
+    }
+
+    /* SCHEDULE CONTENT */
+
+    #scheduleDisplay {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .schedule-item {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .schedule-item h3,
+    .schedule-item p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+
+/* ==========================================
+   SMALLER DESKTOP / LAPTOP SCREENS
+========================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    :root {
+        --summary-width: clamp(150px, 20vw, 200px);
+        --summary-gap: 10px;
+    }
+
+    /* SUMMARY CARDS */
+
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        width: var(--summary-width);
+        height: 110px;
+    }
+
+    .NEXT-CLASS {
+        right: 10px;
+    }
+
+    .DEADLINE {
+        right: calc(10px + var(--summary-width) + var(--summary-gap));
+    }
+
+    .CLASS-TODAY {
+        right: calc(
+            10px +
+            (var(--summary-width) + var(--summary-gap)) * 2
+        );
+    }
+
+    .REMAIN-SUBJECT {
+        right: calc(
+            10px +
+            (var(--summary-width) + var(--summary-gap)) * 3
+        );
+    }
+
+    /* MAIN CALENDAR */
+
+    .MAIN {
+        width: calc(100vw - 390px);
+        height: 500px;
+        left: 10px;
+        bottom: 10px;
+    }
+
+    /* ADD SCHEDULE PANEL */
+
+    .ADD {
+        width: 360px;
+        height: 500px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    /* GREETING */
+
+    .GREETING {
+        font-size: clamp(30px, 4vw, 50px);
+        max-width: calc(100vw - 30px);
+    }
+
+    /* WEEKDAY BUTTONS */
+
+    .MAIN .MONDAY,
+    .MAIN .TUESDAY,
+    .MAIN .WEDNESDAY,
+    .MAIN .THURSDAY,
+    .MAIN .FRIDAY,
+    .MAIN .SATURDAY {
+        width: clamp(75px, 11vw, 110px);
+    }
+
+    /* SCHEDULE CONTENT */
+
+    #scheduleDisplay {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .schedule-item {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .schedule-item h3,
+    .schedule-item p {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+
+/* ==========================================
+   SHORT DESKTOP SCREENS
+========================================== */
+
+@media screen and (min-width: 769px) and (max-height: 700px) {
+
+    .MAIN,
+    .ADD {
+        height: 430px;
+    }
+
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        top: 75px;
+        height: 105px;
+    }
+
+    .GREETING {
+        top: 45px;
+        font-size: clamp(30px, 3.5vw, 45px);
+    }
+}
