@@ -538,3 +538,142 @@ input:-webkit-autofill:focus{
         transform: scale(1);
     }
 }
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .LOGIN-BACKGROUND {
+        background-position: center;
+        background-size: cover;
+    }
+
+    /* Login Card */
+    .card {
+        position: relative;
+        width: calc(100% - 48px);
+        max-width: 420px;
+        box-sizing: border-box;
+        margin: 150px auto 40px;
+        padding: 22px;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+    }
+
+    .card h2 {
+        font-size: 26px;
+    }
+
+    .row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .row .field {
+        width: 100%;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .primary,
+    .google {
+        width: 100%;
+    }
+
+    /* Logo and Titles */
+    .LOGO {
+        position: absolute;
+        top: 30px;
+        left: 25px;
+        font-size: 34px;
+    }
+
+    .LOGIN-TITLE1 {
+        top: 75px;
+        left: 25px;
+        font-size: 22px;
+    }
+
+    .LOGIN-TITLE2 {
+        top: 75px;
+        left: 25px;
+        margin-left: 85px;
+        font-size: 22px;
+    }
+
+    /* Main Text */
+    .PLAN,
+    .TODAY,
+    .ACHIEVE,
+    .TOMORROW {
+        display: none;
+    }
+
+    .LOGIN-DESC,
+    .LOGIN-DESC1,
+    .LOGIN-DESC2 {
+        display: none;
+    }
+
+    /* Bottom Features */
+    .LOGIN-CALENDAR,
+    .LOGIN-BOOK,
+    .LOGIN-CHART,
+    .MANAGE,
+    .MANAGE1,
+    .TRACK,
+    .TRACK1,
+    .STAY,
+    .STAY1 {
+        display: none;
+    }
+
+    /* Login Popup */
+    .login-card {
+        width: 260px;
+        max-width: calc(100% - 40px);
+        box-sizing: border-box;
+    }
+}
+
+/* Smaller Phones */
+@media screen and (max-width: 380px) {
+
+    .card {
+        width: calc(100% - 30px);
+        padding: 18px;
+        margin-top: 130px;
+    }
+
+    .LOGO {
+        font-size: 29px;
+        left: 18px;
+    }
+
+    .LOGIN-TITLE1,
+    .LOGIN-TITLE2 {
+        font-size: 19px;
+        left: 18px;
+    }
+
+    .LOGIN-TITLE2 {
+        margin-left: 75px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+}
