@@ -776,11 +776,21 @@ body{
 }
 
 .TIME-SET {
-    font-size: 15px;
-    color: white;
+    position: absolute;
     left: 15px;
     bottom: 3px;
+    font-size: 15px;
+    margin: 0;
+}
+
+.TIME-ACTIVITY {
     position: absolute;
+    left: 15px;
+    bottom: 25px;
+    font-size: 19px;
+    font-weight: bold;
+    color: white;
+    margin: 0;
 }
 
 .DEADLINE{
@@ -1650,27 +1660,6 @@ input:-webkit-autofill:focus{
     color: #26364a;
     background: #ffffff;
     padding: 10px;
-}
-
-.TIME-SET {
-    position: static;
-    margin: 0;
-    font-size: 15px;
-    color: white;
-}
-
-.TIME-ACTIVITY {
-    position: static;
-    margin: 0 0 0 10px;
-    font-size: 15px;
-    color: white;
-}
-
-.NEXT-CLASS {
-    display: flex;
-    align-items: flex-end;
-    padding: 0 15px 8px;
-    gap: 10px;
 }
 
 
