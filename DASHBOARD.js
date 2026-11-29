@@ -171,6 +171,18 @@ async function loadStudentSchedules() {
                 }
 
             allSchedules = await response.json();
+
+console.log("SCHEDULE PRIORITY DEBUG:");
+
+allSchedules.forEach(schedule => {
+    console.log({
+        id: schedule.id,
+        subject: schedule.subjectName,
+        priority: schedule.priority,
+        priorityRank: schedule.priorityRank,
+        fullSchedule: schedule
+    });
+});
             updateStats();
             displaySchedules();
         }catch(error){
