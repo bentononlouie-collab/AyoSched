@@ -1571,3 +1571,644 @@ input:-webkit-autofill:focus{
     transform: translateY(-2px);
     filter: brightness(1.1);
 }
+
+
+/* ==========================================
+   AyoSched - STUDENT DASHBOARD MOBILE
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* PAGE */
+    html,
+    body {
+        width: 100%;
+        height: auto;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body {
+        padding: 0 0 25px;
+    }
+
+    /* HEADER */
+    .CONTAINER1 {
+        display: flex;
+        position: relative;
+        height: 65px;
+        width: 100%;
+        border-radius: 0 0 12px 12px;
+    }
+
+    .LOGO {
+        top: 17px;
+        left: 12px;
+        font-size: 22px;
+        z-index: 10;
+    }
+
+    .TITLE1 {
+        left: 50px;
+        font-size: 22px;
+    }
+
+    .TITLE2 {
+        left: 88px;
+        font-size: 22px;
+    }
+
+    /* PROFILE */
+    .ICON {
+        position: fixed;
+        top: 9px;
+        right: 10px;
+        width: max-content;
+        max-width: 175px;
+        height: 46px;
+        padding: 5px 9px;
+        gap: 7px;
+        z-index: 500;
+    }
+
+    .PROFILE {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+    }
+
+    .USER-INFO {
+        min-width: 0;
+    }
+
+    #welcomeName {
+        max-width: 80px;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #role {
+        font-size: 10px;
+    }
+
+    .dropdown-arrow {
+        font-size: 11px;
+        margin-left: 2px;
+    }
+
+    /* NOTIFICATIONS */
+    .NOTIFICATION-BTN {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        margin-left: 2px;
+        font-size: 14px;
+    }
+
+    .notification-badge {
+        top: -3px;
+        right: -3px;
+    }
+
+    .notification-dropdown {
+        position: fixed;
+        top: 65px;
+        right: 10px;
+        width: min(340px, calc(100vw - 20px));
+        max-height: 75vh;
+        z-index: 1000;
+    }
+
+    #notificationList {
+        max-height: 60vh;
+    }
+
+    /* GREETING */
+    .GREETING {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        margin: 25px 15px 15px;
+        font-size: clamp(27px, 7vw, 38px);
+        line-height: 1.2;
+    }
+
+    /* SUMMARY CARDS */
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        position: relative;
+        top: auto;
+        right: auto;
+        left: auto;
+        bottom: auto;
+        width: calc(50% - 7px);
+        height: 115px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        display: block;
+    }
+
+    body {
+        /* Keep the page scrollable on mobile */
+        overflow-y: auto;
+    }
+
+    /* Arrange summary cards in two columns */
+    .REMAIN-SUBJECT {
+        margin: 0;
+    }
+
+    .CLASS-TODAY {
+        margin: 0;
+    }
+
+    .NEXT-CLASS {
+        margin: 0;
+    }
+
+    .DEADLINE {
+        margin: 0;
+    }
+
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        flex-shrink: 0;
+    }
+
+    /* SUMMARY CARD TEXT */
+    .REMAIN-NUMBER,
+    .CLASS-NUMBER,
+    .TIME-NUMBER,
+    .DEADLINE2 {
+        font-size: 23px;
+        left: 12px;
+        top: 30px;
+    }
+
+    .REMAIN-TEXT,
+    .CLASS-TEXT,
+    .TIME-TEXT,
+    .DEADLINE3 {
+        font-size: 13px;
+        left: 12px;
+        top: 5px;
+    }
+
+    .REMAIN-NEXT,
+    .CLASS-NEXT,
+    .TIME-SET,
+    .DEADLINE4 {
+        font-size: 12px;
+        left: 12px;
+        bottom: 5px;
+    }
+
+    .REMAIN-BOOK i,
+    .CLASS-BOOK i,
+    .TIME-BOOK i,
+    .DEADLINE1 i {
+        right: 10px;
+        top: 10px;
+        font-size: 17px;
+    }
+
+    /* WEEKLY CALENDAR */
+    .MAIN {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        top: auto;
+        width: calc(100% - 20px);
+        height: 650px;
+        min-height: 500px;
+        margin: 20px auto;
+        border-radius: 14px;
+    }
+
+    .CALENDAR {
+        font-size: 23px;
+        left: 12px;
+        top: 12px;
+    }
+
+    .Weekly {
+        font-size: 17px;
+        left: 40px;
+        top: 9px;
+    }
+
+    .VIEW-CALENDAR {
+        width: 100px;
+        height: 30px;
+        right: 10px;
+        top: 10px;
+        font-size: 11px;
+    }
+
+    .LINE {
+        top: 48px;
+    }
+
+    /* WEEKDAY BUTTONS */
+    .MONDAY,
+    .TUESDAY,
+    .WEDNESDAY,
+    .THURSDAY,
+    .FRIDAY,
+    .SATURDAY,
+    .SUNDAY {
+        width: calc((100% - 32px) / 3);
+        height: 42px;
+        top: auto;
+        left: auto;
+        right: auto;
+        position: absolute;
+        font-size: 12px;
+        border-radius: 10px;
+    }
+
+    .MONDAY {
+        top: 60px;
+        left: 10px;
+    }
+
+    .TUESDAY {
+        top: 60px;
+        left: calc(33.333% + 1px);
+    }
+
+    .WEDNESDAY {
+        top: 60px;
+        right: 10px;
+    }
+
+    .THURSDAY {
+        top: 112px;
+        left: 10px;
+    }
+
+    .FRIDAY {
+        top: 112px;
+        left: calc(33.333% + 1px);
+    }
+
+    .SATURDAY {
+        top: 112px;
+        right: 10px;
+    }
+
+    .SUNDAY {
+        top: 164px;
+        left: 10px;
+    }
+
+    /* SCHEDULE DISPLAY */
+    #scheduleDisplay {
+        width: 100%;
+        margin-top: 0;
+        padding: 0 10px 15px;
+        flex: 1;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #scheduleDisplay:has(.schedule-item) {
+        margin-top: 0;
+        max-height: none;
+    }
+
+    #scheduleDisplay:not(:has(.NOTES)) {
+        margin-top: 215px;
+        height: calc(100% - 215px);
+        max-height: none;
+        padding: 0 10px 15px;
+    }
+
+    /* SCHEDULE ITEMS */
+    .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+
+    .schedule-item h3,
+    .schedule-item p {
+        white-space: normal;
+        min-width: 0;
+        font-size: 13px;
+    }
+
+    .schedule-item button {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+
+    /* WEEKLY SCHEDULE ROWS */
+    .schedule-day-row {
+        grid-template-columns: 48px 4px minmax(0, 1fr);
+        gap: 10px;
+        padding: 12px 5px;
+    }
+
+    .schedule-day-label strong {
+        font-size: 12px;
+    }
+
+    .schedule-day-label span {
+        font-size: 11px;
+    }
+
+    .schedule-class h3 {
+        font-size: 13px;
+        white-space: normal;
+    }
+
+    .schedule-class p {
+        font-size: 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .schedule-class-actions {
+        gap: 6px;
+    }
+
+    .schedule-class .delete-btn,
+    .schedule-class .mute-btn {
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    /* EMPTY SCHEDULE */
+    .EMPTY i {
+        height: 200px;
+        font-size: 55px;
+    }
+
+    .NOTES {
+        position: absolute;
+        top: 250px;
+        left: 0;
+        width: 100%;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .NOTES1 {
+        position: absolute;
+        top: 280px;
+        left: 10px;
+        width: calc(100% - 20px);
+        text-align: center;
+        font-size: 13px;
+    }
+
+    /* ADD SCHEDULE PANEL */
+    .ADD {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: calc(100% - 20px);
+        height: auto;
+        max-height: none;
+        margin: 20px auto;
+
+        grid-template-columns: 1fr 1fr;
+        padding: 18px;
+        gap: 0 10px;
+
+        overflow-y: visible;
+        border-radius: 14px;
+    }
+
+    .ADD h1.ADD-TITLE {
+        font-size: 19px;
+    }
+
+    .ADD h1:not(.ADD-TITLE) {
+        font-size: 13px;
+    }
+
+    .ADD > div:not(.ADD-BUTTON):not(.CLEAR-BUTTON) {
+        min-width: 0;
+    }
+
+    .ADD input {
+        min-width: 0;
+        font-size: 13px;
+        padding: 0 10px;
+    }
+
+    .ADD .ADD-CATEGORY-SELECT {
+        min-width: 0;
+        font-size: 13px;
+        padding-left: 10px;
+        padding-right: 28px;
+    }
+
+    .ADD-BUTTON button,
+    .CLEAR-BUTTON button {
+        height: 42px;
+        font-size: 13px;
+    }
+
+    /* CALENDAR POPUP */
+    #calendarPopup {
+        position: fixed;
+        top: 75px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 380px;
+        padding: 15px;
+        z-index: 999999;
+    }
+
+    .calendar-popup {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .calendar-days span,
+    .calendar-dates > * {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+    }
+
+    /* PROFILE DROPDOWN */
+    .profile-dropdown {
+        top: 65px;
+        right: 10px;
+        width: 160px;
+        max-width: calc(100vw - 20px);
+    }
+
+    .profile-dropdown.settings-open {
+        width: min(350px, calc(100vw - 20px));
+    }
+
+    .settings-panel {
+        max-height: 70vh;
+    }
+
+    .st-profile {
+        gap: 12px;
+    }
+
+    .st-avatar {
+        width: 65px;
+        height: 65px;
+        font-size: 27px;
+    }
+
+    .st-profile-info h3 {
+        font-size: 16px;
+    }
+
+    .st-card {
+        padding: 14px;
+    }
+
+    .st-actions {
+        flex-wrap: wrap;
+    }
+
+    /* CONFLICT POPUP */
+    #conflictOverlay {
+        padding: 15px;
+    }
+
+    .conflict-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 420px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+}
+
+/* ==========================================
+   SMALL PHONES
+========================================== */
+
+@media screen and (max-width: 380px) {
+
+    .LOGO,
+    .TITLE1,
+    .TITLE2 {
+        font-size: 19px;
+    }
+
+    .TITLE1 {
+        left: 43px;
+    }
+
+    .TITLE2 {
+        left: 77px;
+    }
+
+    .ICON {
+        right: 7px;
+        padding: 4px 7px;
+        gap: 5px;
+        max-width: 155px;
+    }
+
+    #welcomeName {
+        max-width: 65px;
+        font-size: 11px;
+    }
+
+    .GREETING {
+        font-size: 27px;
+    }
+
+    .REMAIN-SUBJECT,
+    .CLASS-TODAY,
+    .NEXT-CLASS,
+    .DEADLINE {
+        width: calc(50% - 5px);
+        height: 105px;
+    }
+
+    .MAIN {
+        height: 620px;
+    }
+
+    .CALENDAR {
+        font-size: 20px;
+    }
+
+    .Weekly {
+        font-size: 15px;
+    }
+
+    .VIEW-CALENDAR {
+        width: 90px;
+        font-size: 10px;
+    }
+
+    .MONDAY,
+    .TUESDAY,
+    .WEDNESDAY,
+    .THURSDAY,
+    .FRIDAY,
+    .SATURDAY,
+    .SUNDAY {
+        font-size: 10px;
+    }
+
+    .ADD {
+        padding: 14px;
+    }
+
+    .schedule-day-row {
+        grid-template-columns: 42px 4px minmax(0, 1fr);
+        gap: 8px;
+    }
+
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1100px) {
+
+    .MAIN {
+        width: calc(100% - 20px);
+    }
+
+    .ADD {
+        width: 360px;
+    }
+
+    .REMAIN-SUBJECT {
+        right: 750px;
+    }
+
+}
