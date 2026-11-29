@@ -170,18 +170,21 @@ async function loadStudentSchedules() {
                     throw new Error(errorData.message || "Failed to retrieve schedules: " + response.status);
                 }
 
-            console.table(allSchedules.map(schedule => ({
-    id: schedule.id,
-    subject: schedule.subjectName,
-    category: schedule.category,
-    scheduleType: schedule.scheduleType,
-    priority: schedule.priority,
-    priorityRank: schedule.priorityRank,
-    scheduleDate: schedule.scheduleDate
-})));
+            allSchedules = await response.json();
 
-updateStats();
-displaySchedules();
+console.log("SCHEDULE PRIORITY DEBUG:");
+
+allSchedules.forEach(schedule => {
+    console.log({
+        id: schedule.id,
+        subject: schedule.subjectName,
+        priority: schedule.priority,
+        priorityRank: schedule.priorityRank,
+        fullSchedule: schedule
+    });
+});
+            updateStats();
+            displaySchedules();
         }catch(error){
             console.error("Schedule Loading Error.", error);
         }
