@@ -711,13 +711,20 @@ document.getElementById("nextMonth").addEventListener("click", () => {
     displayCalendar();
 });
 
-const profileBtn = document.getElementById(".ICON");
+
+
+    const profileBtn = document.querySelector(".ICON");
 const profileDropdown = document.getElementById("profileDropdown");
 
-    profileBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        profileDropdown.classList.toggle("show");
-    });
+profileBtn?.addEventListener("click", (e) => {
+
+    // Don't open profile dropdown when notification is clicked
+    if(e.target.closest("#notificationBtn")) return;
+
+    e.stopPropagation();
+    profileDropdown.classList.toggle("show");
+
+});
 
     document.getElementById("settingsBtn").addEventListener("click", (e) => {
         e.stopPropagation();
