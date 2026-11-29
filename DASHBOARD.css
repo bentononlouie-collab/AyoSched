@@ -775,7 +775,7 @@ body{
     position: absolute;
 }
 
-.TIME-SET{
+.TIME-SET {
     font-size: 15px;
     color: white;
     left: 15px;
@@ -1652,14 +1652,25 @@ input:-webkit-autofill:focus{
     padding: 10px;
 }
 
-.TIME-SET,
-.TIME-ACTIVITY {
-    display: inline-block;
-    vertical-align: middle;
+.TIME-SET {
+    position: static;
+    margin: 0;
+    font-size: 15px;
+    color: white;
 }
 
 .TIME-ACTIVITY {
-    margin-left: 10px;
+    position: static;
+    margin: 0 0 0 10px;
+    font-size: 15px;
+    color: white;
+}
+
+.NEXT-CLASS {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 15px 8px;
+    gap: 10px;
 }
 
 
