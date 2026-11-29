@@ -4,13 +4,17 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.ResponseEntity;
 import java.util.Map;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.CrossOrigin;
 
 
 @RestController 
-@CrossOrigin(origins = "*")
+@CrossOrigin(
+    origins = {
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "https://ayosched.vercel.app"
+    },
+    allowCredentials = "true"
+)
 public class Student {
     
     private final JdbcTemplate jdbcTemplate;
