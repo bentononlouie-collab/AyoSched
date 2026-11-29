@@ -468,6 +468,13 @@ function updateStats() {
         if(roomEl){
             roomEl.textContent = upcoming.length ? (upcoming[0].location || "--") : "--";
         }
+        const activityEl = document.getElementById("nextActivity");
+
+if(activityEl){
+    activityEl.textContent = upcoming.length
+        ? (upcoming[0].subjectName || "--")
+        : "--";
+}
 }
 
 function toMinutes(t){
