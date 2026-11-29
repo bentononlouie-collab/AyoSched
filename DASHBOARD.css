@@ -1689,6 +1689,7 @@ input:-webkit-autofill:focus{
         width: 34px;
         height: 34px;
         flex-shrink: 0;
+        border-radius: 50%;
     }
 
     .USER-INFO {
