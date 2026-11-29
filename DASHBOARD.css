@@ -77,18 +77,33 @@ body{
     cursor: default;
 }
 
-.ICON{
+.ICON {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 12px;
+
+    width: max-content;
+    max-width: calc(100vw - 30px);
+    min-width: 0;
+    height: 60px;
+
     padding: 8px 14px;
+
+    position: fixed;
+    right: 15px;
+    top: 10px;
+
     border-radius: 15px;
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
+
     color: white;
     cursor: pointer;
     transition: 0.3s ease;
+
+    box-sizing: border-box;
 }
 
 .ICON:hover{
