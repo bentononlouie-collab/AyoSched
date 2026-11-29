@@ -96,8 +96,8 @@ body{
 }
 
 .PROFILE{
-    width: 40px;
-    height: 40px;
+    width: 90px;
+    height: 90px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1686,10 +1686,9 @@ input:-webkit-autofill:focus{
     }
 
     .PROFILE {
-        width: 70px;
-        height: 70px;
+        width: 34px;
+        height: 34px;
         flex-shrink: 0;
-        border-radius: 50%;
     }
 
     .USER-INFO {
