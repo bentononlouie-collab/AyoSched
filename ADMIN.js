@@ -59,16 +59,20 @@ function fixPhotoSrc(src) {
 function showPhoto(src) {
     src = fixPhotoSrc(src);
     avatarBtn.querySelector('img')?.remove();
+    avatarBtn.querySelector('i.fa-user')?.remove();
     const img = document.createElement('img');
     img.src = src;
+    img.style.cssText =
+        'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1;';
     avatarBtn.prepend(img);
 
     const headerProfile = document.getElementById('ProfileBtn');
     headerProfile.querySelector('img')?.remove();
+    headerProfile.querySelector('i.fa-user')?.remove();
     const headerImg = document.createElement('img');
     headerImg.src = src;
     headerImg.style.cssText =
-        'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;';
+        'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:1;';
     headerProfile.prepend(headerImg);
 }
 
@@ -89,6 +93,7 @@ avatarInput.addEventListener('change', () => {
             });
             const result = await res.json();
             if (!res.ok) return showMsg(result.message || 'Unable to save picture.');
+            localStorage.setItem('userPhoto', reader.result);
             showPhoto(reader.result);
             showMsg('Profile picture saved!', true);
         } catch (err) {
@@ -180,6 +185,11 @@ document.getElementById('SaveBtn').addEventListener('click', async () => {
 
 (async function loadPhoto() {
     try{
+        const savedPhoto = localStorage.getItem('userPhoto');
+        if (savedPhoto) {
+            showPhoto(savedPhoto);
+            return;
+        }
         const res = await fetch(`${API}/photo`, {
             credentials: 'include'
         });
@@ -389,7 +399,7 @@ window.deleteCategory = async function(id){
     }catch(e){ alert('Unable to connect to server.'); }
 };
 
-catSaveBtn.addEventListener('click', async () => {
+catSaveBtn?.addEventListener('click', async () => {
     const name = catNameInput.value.trim();
     const type = catTypeInput.value;
     const color = catColorInput.value;
@@ -409,7 +419,7 @@ catSaveBtn.addEventListener('click', async () => {
     }catch(e){ alert('Unable to connect to server.'); }
 });
 
-catCancelBtn.addEventListener('click', () => {
+catCancelBtn?.addEventListener('click', () => {
     catNameInput.value = '';
 });
 
@@ -457,7 +467,7 @@ window.deleteScheduleTime = async function(id){
     }catch(e){ alert('Unable to connect to server.'); }
 };
 
-stSaveBtn.addEventListener('click', async () => {
+stSaveBtn?.addEventListener('click', async () => {
     const category = stCategoryInput.value;
     const label = stLabelInput.value.trim();
     const startTime = stStartTimeInput.value;
@@ -480,7 +490,7 @@ stSaveBtn.addEventListener('click', async () => {
     }catch(e){ alert('Unable to connect to server.'); }
 });
 
-stCancelBtn.addEventListener('click', () => {
+stCancelBtn?.addEventListener('click', () => {
     stLabelInput.value = '';
     stStartTimeInput.value = '';
     stEndTimeInput.value = '';
