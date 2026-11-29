@@ -1686,8 +1686,8 @@ input:-webkit-autofill:focus{
     }
 
     .PROFILE {
-        width: 40px;
-        height: 40px;
+        width: 70px;
+        height: 70px;
         flex-shrink: 0;
         border-radius: 50%;
     }
