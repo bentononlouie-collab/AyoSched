@@ -711,7 +711,7 @@ document.getElementById("nextMonth").addEventListener("click", () => {
     displayCalendar();
 });
 
-const profileBtn = document.getElementById("profileBtn");
+const profileBtn = document.getElementById(".ICON");
 const profileDropdown = document.getElementById("profileDropdown");
 
     profileBtn?.addEventListener("click", (e) => {
