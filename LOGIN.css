@@ -338,9 +338,30 @@ body{
     margin-bottom: 20px;
 }
 
-.INPUT-PASSWORD i{
+.INPUT-PASSWORD i {
     color: white;
+    flex-shrink: 0;
+}
+
+.INPUT-PASSWORD i:first-child {
     margin-right: 10px;
+}
+
+.INPUT-PASSWORD #togglePassword {
+    margin-left: 10px;
+    margin-right: 0;
+    cursor: pointer;
+    color: white;
+    transition: color 0.2s ease;
+}
+
+.INPUT-PASSWORD #togglePassword:hover {
+    color: #b8d9ff;
+}
+
+.INPUT-PASSWORD input {
+    flex: 1;
+    min-width: 0;
 }
 
 .INPUT-PASSWORD input{
@@ -666,6 +687,7 @@ input:-webkit-autofill:focus{
         font-size: 35px;
     }
 
+
     .LOGIN-TITLE1{
         display: block;
         position: absolute;
@@ -822,9 +844,25 @@ input:-webkit-autofill:focus{
     }
 
     .INPUT-PASSWORD i {
-        color: white;
-        margin-right: 10px;
-    }
+    color: white;
+    flex-shrink: 0;
+}
+
+.INPUT-PASSWORD i:first-child {
+    margin-right: 10px;
+}
+
+.INPUT-PASSWORD #togglePassword {
+    margin-left: 10px;
+    margin-right: 0;
+    cursor: pointer;
+    color: white;
+}
+
+.INPUT-PASSWORD input {
+    flex: 1;
+    min-width: 0;
+}
 
     .INPUT-PASSWORD input {
         width: 100%;

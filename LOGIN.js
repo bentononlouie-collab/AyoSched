@@ -1,3 +1,18 @@
+// SHOW / HIDE PASSWORD
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+
+togglePassword.addEventListener("click", function () {
+
+    const isHidden = passwordInput.type === "password";
+
+    passwordInput.type = isHidden ? "text" : "password";
+
+    togglePassword.classList.toggle("fa-eye", !isHidden);
+    togglePassword.classList.toggle("fa-eye-slash", isHidden);
+
+});
+
 const loginPopup = document.getElementById("loginPopup");
 const loginAnimation = document.getElementById("loginAnimation");
 const loginTitle = document.getElementById("loginTitle");
