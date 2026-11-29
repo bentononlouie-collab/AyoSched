@@ -61,7 +61,7 @@ document.getElementById("signupForm").addEventListener("submit", async function(
     try {
         showSignupLoading();
 
-        const response = await fetch("http://localhost:8080/api/student/signup", {
+        const response = await fetch("https://ayosched.onrender.com/api/student/signup", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
