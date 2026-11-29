@@ -619,18 +619,270 @@ body{
     border-radius: 10px;
 }
 
-/* Responsive layout */
 
-@media (max-width: 900px) {
-    .Priorities,
-    .Admin-Categories,
-    .Admin-ScheduleTimes {
-        position: relative;
-        left: auto;
-        top: auto;
+/* ==========================================
+   ADMIN PAGE - MOBILE RESPONSIVE
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* PAGE */
+    html,
+    body {
         width: 100%;
+        min-height: 100%;
         height: auto;
-        min-height: 350px;
-        margin-bottom: 20px;
+        overflow-x: hidden;
+        overflow-y: auto;
     }
+
+    body {
+        padding-bottom: 25px;
+    }
+
+    /* LOGO */
+    .Admin-logo {
+        top: 17px;
+        left: 15px;
+        font-size: 22px;
+    }
+
+    .Ayo {
+        left: 15px;
+        font-size: 22px;
+    }
+
+    .Sched {
+        left: 57px;
+        font-size: 22px;
+    }
+
+    /* PROFILE HEADER */
+    .Icon {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        width: max-content;
+        max-width: 190px;
+        height: 48px;
+        padding: 5px 9px;
+        gap: 7px;
+        border-radius: 12px;
+        z-index: 200;
+    }
+
+    #ProfileBtn {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+    }
+
+    .Profile {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .User {
+        min-width: 0;
+        gap: 2px;
+    }
+
+    #Name {
+        max-width: 85px;
+        font-size: 12px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    #Role {
+        font-size: 10px;
+    }
+
+    .Dropdown-arrow {
+        margin-left: 2px;
+        font-size: 11px;
+    }
+
+    /* PROFILE DROPDOWN */
+    .Dropdown-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        width: 160px;
+        z-index: 300;
+    }
+
+    /* SETTINGS PANEL */
+    .Settings-card {
+        position: fixed;
+        top: 68px;
+        right: 10px;
+        width: min(300px, calc(100vw - 20px));
+        max-height: calc(100dvh - 85px);
+        overflow-y: auto;
+        z-index: 300;
+    }
+
+    .Settings-header {
+        gap: 8px;
+    }
+
+    .Settings-profile {
+        gap: 10px;
+    }
+
+    .Settings-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .Settings-fullname {
+        font-size: 14px;
+    }
+
+    /* ADD PRIORITY LEVEL PANEL */
+    .Priorities {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+
+        width: calc(100% - 30px);
+        max-width: 500px;
+        height: auto;
+        min-height: 0;
+
+        margin: 100px auto 25px;
+        padding: 18px;
+
+        border-radius: 14px;
+        box-sizing: border-box;
+        overflow-y: visible;
+    }
+
+    .Priorities h1 {
+        font-size: 20px;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+    }
+
+    .Priorities h2 {
+        font-size: 17px;
+        margin-top: 22px;
+    }
+
+    .Priorities h3 {
+        font-size: 13px;
+    }
+
+    /* PRIORITY INPUTS */
+    .Priorities input,
+    .Priorities select {
+        width: 100%;
+        height: 42px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    #priorityCategory {
+        width: 100% !important;
+    }
+
+    /* PRIORITY ACTION BUTTONS */
+    .Priorities-actions {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .Priorities-actions button {
+        min-height: 40px;
+        font-size: 13px;
+    }
+
+    /* PRIORITY LIST */
+    #priorityList {
+        width: 100%;
+        gap: 8px;
+    }
+
+    .priority-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .priority-item button {
+        padding: 7px 10px;
+        font-size: 12px;
+    }
+
+}
+
+/* ==========================================
+   SMALL PHONES
+========================================== */
+
+@media screen and (max-width: 380px) {
+
+    .Admin-logo,
+    .Ayo,
+    .Sched {
+        font-size: 19px;
+    }
+
+    .Sched {
+        left: 51px;
+    }
+
+    .Icon {
+        right: 8px;
+        padding: 4px 7px;
+        gap: 5px;
+    }
+
+    #Name {
+        max-width: 65px;
+        font-size: 11px;
+    }
+
+    .Priorities {
+        width: calc(100% - 20px);
+        padding: 14px;
+        margin-top: 90px;
+    }
+
+    .Priorities h1 {
+        font-size: 18px;
+    }
+
+    .priority-item {
+        padding: 8px;
+    }
+
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    .Priorities {
+        position: relative;
+        top: 100px;
+        left: auto;
+        width: min(500px, calc(100% - 40px));
+        height: auto;
+        min-height: 0;
+        margin: 0 auto 120px;
+    }
+
 }
