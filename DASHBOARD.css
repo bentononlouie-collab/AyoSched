@@ -1612,7 +1612,6 @@ input:-webkit-autofill:focus{
 
 #scheduleType:hover {
     border-color: #5795e8;
-    background: #ffffff;
 }
 
 #scheduleType:focus {
