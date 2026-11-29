@@ -172,19 +172,17 @@ async function loadStudentSchedules() {
 
             allSchedules = await response.json();
 
-console.log("SCHEDULE PRIORITY DEBUG:");
+console.table(allSchedules.map(schedule => ({
+    id: schedule.id,
+    subject: schedule.subjectName,
+    priority: schedule.priority,
+    priorityRank: schedule.priorityRank,
+    category: schedule.category,
+    scheduleType: schedule.scheduleType
+})));
 
-allSchedules.forEach(schedule => {
-    console.log({
-        id: schedule.id,
-        subject: schedule.subjectName,
-        priority: schedule.priority,
-        priorityRank: schedule.priorityRank,
-        fullSchedule: schedule
-    });
-});
-            updateStats();
-            displaySchedules();
+updateStats();
+displaySchedules();
         }catch(error){
             console.error("Schedule Loading Error.", error);
         }
