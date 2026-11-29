@@ -1652,10 +1652,6 @@ input:-webkit-autofill:focus{
     padding: 10px;
 }
 
-.NEXT-CLASS {
-    position: relative;
-}
-
 .TIME-SET,
 .TIME-ACTIVITY {
     display: inline-block;
