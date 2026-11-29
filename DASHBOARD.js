@@ -440,6 +440,7 @@ notificationInterval = setInterval(loadNotifications, 60000);
 loadNotifications();
 
 
+
 function updateDeadlineCard() {
     const deadlineEl = document.getElementById("nextDeadline");
     const projectEl = document.getElementById("nextProj");
@@ -448,14 +449,20 @@ function updateDeadlineCard() {
 
     const now = new Date();
 
-    // Only Assignment and Project schedules
+    console.log("All schedules:", allSchedules);
+    console.log(
+        "Schedule types:",
+        allSchedules.map(s => s.scheduleType)
+    );
+
     const upcomingDeadlines = allSchedules
         .filter(schedule => {
             const type = String(schedule.scheduleType || "")
                 .trim()
                 .toLowerCase();
 
-            if (type !== "assignment" && type !== "project") {
+            // Only Assignment and Project
+            if (!["assignment", "project"].includes(type)) {
                 return false;
             }
 
@@ -463,16 +470,13 @@ function updateDeadlineCard() {
                 return false;
             }
 
-            const [year, month, day] = schedule.scheduleDate
-                .slice(0, 10)
-                .split("-")
-                .map(Number);
+            const date = String(schedule.scheduleDate).slice(0, 10);
+            const time = String(schedule.startTime);
 
-            const [hour, minute] = schedule.startTime
-                .split(":")
-                .map(Number);
+            const [year, month, day] = date.split("-").map(Number);
+            const [hour, minute] = time.split(":").map(Number);
 
-            const deadlineDate = new Date(
+            const deadline = new Date(
                 year,
                 month - 1,
                 day,
@@ -480,20 +484,24 @@ function updateDeadlineCard() {
                 minute
             );
 
-            // Only show future schedules
-            return deadlineDate > now;
+            return !isNaN(deadline.getTime()) && deadline > now;
         })
         .sort((a, b) => {
-            const dateA = new Date(
-                `${a.scheduleDate.slice(0, 10)}T${a.startTime}`
-            );
+            const getDateTime = schedule => {
+                const [year, month, day] =
+                    String(schedule.scheduleDate).slice(0, 10)
+                    .split("-").map(Number);
 
-            const dateB = new Date(
-                `${b.scheduleDate.slice(0, 10)}T${b.startTime}`
-            );
+                const [hour, minute] =
+                    String(schedule.startTime).split(":").map(Number);
 
-            return dateA - dateB;
+                return new Date(year, month - 1, day, hour, minute);
+            };
+
+            return getDateTime(a) - getDateTime(b);
         });
+
+    console.log("Upcoming deadlines:", upcomingDeadlines);
 
     if (upcomingDeadlines.length === 0) {
         deadlineEl.textContent = "--";
@@ -506,6 +514,7 @@ function updateDeadlineCard() {
     deadlineEl.textContent = formatTime(next.startTime);
     projectEl.textContent = next.subjectName || "--";
 }
+
 
 function updateStats() {
     const total = new Set(allSchedules.map(s => (s.subjectName || "").trim().toLowerCase()).filter(Boolean)).size;
@@ -545,8 +554,8 @@ if(activityEl){
         ? (upcoming[0].subjectName || "--")
         : "--";
 }
-}
 updateDeadlineCard();
+}
 
 function toMinutes(t){
     const [h, m] = t.split(":");
