@@ -195,21 +195,29 @@ function priorityInfo(p){
 }
 
 
-function displaySchedules(selectedDay = "all"){
+function displaySchedules(selectedDay = "all", selectedDate = null){
     const scheduleDisplay = document.getElementById("scheduleDisplay");
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    let filteredSchedules = allSchedules.filter(schedule => {
-        if (!schedule.scheduleDate) return false;
+    let filteredSchedules;
 
-        // Parse the actual calendar date safely
-       const scheduleDate = new Date(schedule.scheduleDate);
-scheduleDate.setHours(0, 0, 0, 0);
+if(selectedDate){
+    // Show ONLY schedules matching the selected date
+    filteredSchedules = allSchedules.filter(schedule =>
+        schedule.scheduleDate === selectedDate
+    );
+} else {
+    // Normal dashboard view: show upcoming schedules
+    filteredSchedules = allSchedules.filter(schedule => {
+        if(!schedule.scheduleDate) return false;
 
-return scheduleDate >= today;
+        const scheduleDate = new Date(schedule.scheduleDate + "T00:00:00");
+
+        return scheduleDate >= today;
     });
+}
 
     if(selectedDay !== "all"){
         filteredSchedules = filteredSchedules.filter(schedule =>
@@ -624,15 +632,32 @@ function displayCalendar(){
         }
 
         for(let day = 1; day <= lastDate; day++){
-            const dateElement = document.createElement("span");
-                dateElement.textContent = day;
 
-                    if(day === today.getDate() && month === today.getMonth() && year === today.getFullYear()){
-                        dateElement.classList.add("today");
-                    }
+    const dateElement = document.createElement("span");
+    dateElement.textContent = day;
 
-                calendarDates.appendChild(dateElement);
-        }
+    const selectedDate =
+        `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+    if(
+        day === today.getDate() &&
+        month === today.getMonth() &&
+        year === today.getFullYear()
+    ){
+        dateElement.classList.add("today");
+    }
+
+    // Select a date
+    dateElement.addEventListener("click", () => {
+
+        displaySchedules("all", selectedDate);
+
+        calendarPopup.style.display = "none";
+
+    });
+
+    calendarDates.appendChild(dateElement);
+}
 }
 
 document.getElementById("viewCalendarBtn").addEventListener("click", () => {
@@ -645,6 +670,21 @@ document.getElementById("viewCalendarBtn").addEventListener("click", () => {
     }else{
         calendarPopup.style.display = "none";
     }
+});
+
+// Return to normal schedule view when clicking outside MAIN
+document.addEventListener("click", (e) => {
+
+    const mainCard = document.querySelector(".MAIN");
+
+    if(!mainCard.contains(e.target)){
+
+        displaySchedules();
+
+        calendarPopup.style.display = "none";
+
+    }
+
 });
 
 document.getElementById("prevMonth").addEventListener("click", () => {
