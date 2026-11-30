@@ -12,6 +12,14 @@ import org.springframework.http.ResponseEntity;
 import java.util.Map;
 import jakarta.servlet.http.HttpSession;
 import java.util.Base64;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier;
+import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.json.gson.GsonFactory;
+import java.util.Collections;
+import java.io.IOException;
+import java.util.List;
+import java.security.GeneralSecurityException;
 
 @RestController
 @CrossOrigin(
@@ -453,6 +461,112 @@ public ResponseEntity<Map<String, String>> getAdminPhoto(HttpSession session) {
             + Base64.getEncoder().encodeToString(photo);
 
     return ResponseEntity.ok(Map.of("photo", encodedPhoto));
+}
+
+// ================= GOOGLE STUDENT LOGIN =================
+
+@PostMapping("/api/student/google-login")
+public ResponseEntity<Map<String, String>> googleLogin(
+        @RequestBody Map<String, String> data,
+        HttpSession session) {
+
+    String credential = data.get("credential");
+
+    if (credential == null || credential.isBlank()) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("message", "Google credential is required."));
+    }
+
+    try {
+        String clientId =
+            "134969794620-49jq96si990llq5daujbendcq9ms3o36.apps.googleusercontent.com";
+
+        GoogleIdTokenVerifier verifier =
+            new GoogleIdTokenVerifier.Builder(
+                new NetHttpTransport(),
+                GsonFactory.getDefaultInstance()
+            )
+            .setAudience(Collections.singletonList(clientId))
+            .build();
+
+        GoogleIdToken idToken = verifier.verify(credential);
+
+        if (idToken == null) {
+            return ResponseEntity.status(401)
+                    .body(Map.of("message", "Invalid Google credential."));
+        }
+
+        GoogleIdToken.Payload payload = idToken.getPayload();
+
+        String email = payload.getEmail();
+        String fullName = (String) payload.get("name");
+
+        if (!Boolean.TRUE.equals(payload.getEmailVerified())
+                || email == null || email.isBlank()) {
+            return ResponseEntity.status(401)
+                    .body(Map.of("message", "Google email is not verified."));
+        }
+
+        if (fullName == null || fullName.isBlank()) {
+            fullName = email.split("@")[0];
+        }
+
+        Integer adminCount = jdbcTemplate.queryForObject(
+            "SELECT COUNT(*) FROM admins WHERE LOWER(email) = LOWER(?)",
+            Integer.class, email
+        );
+
+        if (adminCount != null && adminCount > 0) {
+            return ResponseEntity.status(403)
+                    .body(Map.of("message", "Please use admin password login."));
+        }
+
+        List<Map<String, Object>> students = jdbcTemplate.queryForList(
+            "SELECT id, full_name FROM students WHERE LOWER(email) = LOWER(?)",
+            email
+        );
+
+        Long studentId;
+
+        if (!students.isEmpty()) {
+
+            studentId = ((Number) students.get(0).get("id")).longValue();
+            fullName = (String) students.get(0).get("full_name");
+
+        } else {
+
+            studentId = jdbcTemplate.queryForObject(
+                "INSERT INTO students (full_name, email, password) " +
+                "VALUES (?, ?, NULL) RETURNING id",
+                Long.class, fullName, email
+            );
+        }
+
+        String firstName = fullName.trim().split("\\s+")[0];
+
+        session.setAttribute("studentId", studentId);
+
+        return ResponseEntity.ok(Map.of(
+            "message", "Google login successful!",
+            "role", "student",
+            "studentId", studentId.toString(),
+            "fullName", fullName,
+            "firstName", firstName,
+            "email", email
+        ));
+
+    } catch (GeneralSecurityException | IOException e) {
+
+        return ResponseEntity.status(401)
+                .body(Map.of("message", "Google verification failed."));
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+
+        return ResponseEntity.internalServerError()
+                .body(Map.of("message", "Google login failed."));
+    }
 }
 
 }

@@ -120,3 +120,65 @@ document.getElementById("loginForm").addEventListener("submit", async function (
         }, 1800);
     }
 });
+
+// GOOGLE LOGIN
+const googleLoginBtn = document.getElementById("googleLoginBtn");
+
+googleLoginBtn.addEventListener("click", function () {
+
+    if (!window.google || !google.accounts || !google.accounts.id) {
+        showLoginError("Google Sign-In is still loading. Please try again.");
+        return;
+    }
+
+    google.accounts.id.initialize({
+        client_id: "134969794620-49jq96si990llq5daujbendcq9ms3o36.apps.googleusercontent.com",
+        callback: handleGoogleLogin,
+        auto_select: false
+    });
+
+    google.accounts.id.prompt();
+});
+
+async function handleGoogleLogin(response) {
+
+    showLoginLoading();
+
+    try {
+        const result = await fetch("https://ayosched.onrender.com/api/student/google-login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                credential: response.credential
+            })
+        });
+
+        const data = await result.json();
+
+        if (!result.ok) {
+            throw new Error(data.message || "Google login failed.");
+        }
+
+        if (data.role !== "student") {
+            throw new Error("Google login is currently available for student accounts only.");
+        }
+
+        localStorage.setItem("firstName", data.firstName);
+        localStorage.setItem("role", data.role);
+        localStorage.setItem("studentId", data.studentId);
+        localStorage.setItem("fullName", data.fullName);
+        localStorage.setItem("email", data.email);
+
+        showLoginSuccess();
+
+        setTimeout(() => {
+            window.location.href = "DASHBOARD.html";
+        }, 1000);
+
+    } catch (error) {
+        showLoginError(error.message || "Unable to sign in with Google.");
+    }
+}
