@@ -123,6 +123,7 @@ document.getElementById("loginForm").addEventListener("submit", async function (
 
 // GOOGLE LOGIN
 const googleLoginBtn = document.getElementById("googleLoginBtn");
+console.log("Google button found: ", googleLoginBtn);
 
 googleLoginBtn.addEventListener("click", function () {
 

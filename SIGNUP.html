@@ -38,27 +38,24 @@
     </div>
     <h5 class = "STAY"> Stay </h5>
     <h5 class = "STAY1"> Focused </h5>
-
     <section class="card" aria-labelledby="signup-title">
       <h2 id="signup-title">Create account</h2>
       <p class="sub">Fill in your details to sign up.</p>
-
-      <form id="signupForm" novalidate>
-        <div class="row">
-          <div class="field">
-            <label for="firstName">First name</label>
-            <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Juan">
-            <small class="error" id="firstNameError"></small>
+        <form id="signupForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="Juan">
+              <small class="error" id="firstNameError"></small>
+            </div>
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Dela Cruz">
+              <small class="error" id="lastNameError"></small>
+            </div>
           </div>
           <div class="field">
-            <label for="lastName">Last name</label>
-            <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="Dela Cruz">
-            <small class="error" id="lastNameError"></small>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="email">Email address</label>
+            <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" placeholder="you@school.edu">
           <small class="error" id="emailError"></small>
         </div>
