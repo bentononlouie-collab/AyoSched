@@ -374,6 +374,89 @@ loadStudentSchedules();
 setInterval(updateStats, 60000);
 
 // --- Notification System ---
+
+
+// --- Notification Sound System ---
+
+let notificationAudioContext = null;
+let notificationSoundUnlocked = false;
+let pendingNotificationSound = false;
+
+function unlockNotificationSound() {
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) return;
+
+    if (!notificationAudioContext) {
+        notificationAudioContext = new AudioContextClass();
+    }
+
+    notificationAudioContext.resume().then(() => {
+        notificationSoundUnlocked = true;
+
+        // Play a queued notification if one arrived before audio was enabled
+        if (pendingNotificationSound) {
+            pendingNotificationSound = false;
+            playNotificationSound();
+        }
+    }).catch(error => {
+        console.warn("Audio permission error:", error);
+    });
+}
+
+// Unlock audio after the user's first interaction
+document.addEventListener("pointerdown", unlockNotificationSound, {
+    once: true
+});
+
+document.addEventListener("keydown", unlockNotificationSound, {
+    once: true
+});
+
+// Play a short two-tone notification sound
+function playNotificationSound() {
+
+    if (!notificationAudioContext || !notificationSoundUnlocked) {
+        pendingNotificationSound = true;
+        return;
+    }
+
+    const ctx = notificationAudioContext;
+
+    if (ctx.state !== "running") {
+        ctx.resume().then(() => {
+            playNotificationSound();
+        }).catch(error => {
+            console.warn("Unable to play notification sound:", error);
+        });
+
+        return;
+    }
+
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.type = "sine";
+
+    oscillator.frequency.setValueAtTime(880, ctx.currentTime);
+    oscillator.frequency.setValueAtTime(1174, ctx.currentTime + 0.15);
+
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + 0.03);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime + 0.15);
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        ctx.currentTime + 0.35
+    );
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 0.36);
+}
+
 const notificationBtn = document.getElementById("notificationBtn");
 const notificationDropdown = document.getElementById("notificationDropdown");
 const notificationCount = document.getElementById("notificationCount");
@@ -382,25 +465,75 @@ const closeNotifications = document.getElementById("closeNotifications");
 
 let notificationInterval;
 
+
+// Track previously received notifications
+let seenNotificationKeys = new Set();
+let firstNotificationLoad = true;
+
+function getNotificationKey(n) {
+    return n.id != null
+        ? String(n.id)
+        : `${n.subjectName}|${n.scheduleDate}|${n.startTime}|${n.endTime}|${n.day}`;
+}
+
 async function loadNotifications(){
+
     const studentId = localStorage.getItem("studentId");
+
     if(!studentId) return;
 
-    try{
-        const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`, {
-            credentials: 'include'
-        });
+    try {
+
+        const response = await fetch(
+            `https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`,
+            {
+                credentials: 'include'
+            }
+        );
+
         if(!response.ok) return;
+
         const notifications = await response.json();
 
+        // Identify newly received notifications
+        const newNotifications = notifications.filter(n =>
+            !seenNotificationKeys.has(getNotificationKey(n))
+        );
+
+        // Don't play sound when the dashboard initially loads
+        if(firstNotificationLoad) {
+
+            notifications.forEach(n => {
+                seenNotificationKeys.add(getNotificationKey(n));
+            });
+
+            firstNotificationLoad = false;
+
+        } else if(newNotifications.length > 0) {
+
+            // Play once even if multiple new notifications arrive
+            playNotificationSound();
+
+            newNotifications.forEach(n => {
+                seenNotificationKeys.add(getNotificationKey(n));
+            });
+
+        }
+
         notificationCount.textContent = notifications.length;
-        notificationCount.style.display = notifications.length > 0 ? "flex" : "none";
+
+        notificationCount.style.display =
+            notifications.length > 0 ? "flex" : "none";
 
         renderNotifications(notifications);
-    }catch(error){
+
+    } catch(error) {
+
         console.error("Notification loading error:", error);
+
     }
 }
+
 
 function renderNotifications(notifications){
     if(notifications.length === 0){
