@@ -252,7 +252,9 @@ public List<Map<String, Object>> getUpcoming(
         @RequestParam Long studentId,
         @RequestParam(defaultValue = "30") int minutesAhead) {
 
-    LocalDateTime now = LocalDateTime.now();
+    ZoneId philippinesZone = ZoneId.of("Asia/Manila");
+
+    LocalDateTime now = LocalDateTime.now(philippinesZone);
     LocalDateTime windowEnd = now.plusMinutes(minutesAhead);
 
     String sql = "SELECT id, subject_name AS \"subjectName\", description, location, day, " +
@@ -260,7 +262,8 @@ public List<Map<String, Object>> getUpcoming(
             "start_time AS \"startTime\", end_time AS \"endTime\", priority, category " +
             "FROM schedules " +
             "WHERE student_id = ? " +
-            "AND (schedule_date + start_time) BETWEEN ? AND ? " +
+            "AND (schedule_date + start_time) >= ? " +
+            "AND (schedule_date + start_time) <= ? " +
             "ORDER BY schedule_date, start_time";
 
     return jdbcTemplate.queryForList(sql, studentId, now, windowEnd);
