@@ -438,21 +438,10 @@ async function loadNotifications(){
        
 const notifications = await response.json();
 
-// Identify notifications that have newly appeared
-const currentNotificationKeys = new Set(
-    notifications.map(n => n.id ?? JSON.stringify(n))
-);
-
-if(previousNotificationKeys !== null){
-    const hasNewNotification = [...currentNotificationKeys]
-        .some(key => !previousNotificationKeys.has(key));
-
-    if(hasNewNotification){
-        playNotificationSound();
-    }
+// Play sound if notifications are present
+if(notifications.length > 0){
+    playNotificationSound();
 }
-
-previousNotificationKeys = currentNotificationKeys;
 
 notificationCount.textContent = notifications.length;
 
