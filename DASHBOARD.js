@@ -374,280 +374,33 @@ loadStudentSchedules();
 setInterval(updateStats, 60000);
 
 // --- Notification System ---
-
-// --- Notification System ---
 const notificationBtn = document.getElementById("notificationBtn");
 const notificationDropdown = document.getElementById("notificationDropdown");
 const notificationCount = document.getElementById("notificationCount");
 const notificationList = document.getElementById("notificationList");
 const closeNotifications = document.getElementById("closeNotifications");
 
-// Notification sound
-
-// --- Notification Sound (No MP3 Required) ---
-
-let audioContext = null;
-let audioUnlocked = false;
-
-// Unlock audio after the student's first interaction
-document.addEventListener("click", async () => {
-    try {
-        if (!audioContext) {
-            const AudioContextClass =
-                window.AudioContext || window.webkitAudioContext;
-
-            if (!AudioContextClass) return;
-
-            audioContext = new AudioContextClass();
-        }
-
-        await audioContext.resume();
-        audioUnlocked = true;
-
-    } catch (error) {
-        console.error("Audio initialization error:", error);
-    }
-}, { once: true });
-
-
-// Play a soft two-tone notification
-function playNotificationSound() {
-
-    if (!audioUnlocked || !audioContext) return;
-
-    const now = audioContext.currentTime;
-
-    const frequencies = [660, 880];
-
-    frequencies.forEach((frequency, index) => {
-
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.type = "sine";
-        oscillator.frequency.value = frequency;
-
-        gain.gain.setValueAtTime(0, now + index * 0.18);
-
-        gain.gain.linearRampToValueAtTime(
-            0.18,
-            now + index * 0.18 + 0.03
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            now + index * 0.18 + 0.25
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        oscillator.start(now + index * 0.18);
-        oscillator.stop(now + index * 0.18 + 0.26);
-
-    });
-}
-
-
 let notificationInterval;
 
-// Track notifications to prevent repeated sounds
-let notificationBaselineLoaded = false;
-let notifiedSchedules = new Set();
-
-// Allow audio after the student's first interaction
-let audioUnlocked = false;
-
-document.addEventListener("click", () => {
-    audioUnlocked = true;
-}, { once: true });
-
-document.addEventListener("keydown", () => {
-    audioUnlocked = true;
-}, { once: true });
-
-
-// Play notification sound
-function playNotificationSound() {
-    if (!audioUnlocked) {
-        console.log("Notification sound waiting for user interaction.");
-        return;
-    }
-
-    notificationSound.currentTime = 0;
-
-    notificationSound.play().catch(error => {
-        console.warn("Unable to play notification sound:", error);
-    });
-}
-
-
-// Generate a unique notification identifier
-function getNotificationKey(n) {
-    return n.id ?? n.scheduleId ??
-        `${n.subjectName}-${n.scheduleDate}-${n.startTime}`;
-}
-
-
-// Load notifications
-async function loadNotifications() {
+async function loadNotifications(){
     const studentId = localStorage.getItem("studentId");
-    if (!studentId) return;
+    if(!studentId) return;
 
-    try {
-        const response = await fetch(
-            `https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`,
-            {
-                credentials: 'include'
-            }
-        );
-
-        if (!response.ok) return;
-
+    try{
+        const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`, {
+            credentials: 'include'
+        });
+        if(!response.ok) return;
         const notifications = await response.json();
 
-        // Update notification count
         notificationCount.textContent = notifications.length;
+        notificationCount.style.display = notifications.length > 0 ? "flex" : "none";
 
-        notificationCount.style.display =
-            notifications.length > 0 ? "flex" : "none";
-
-
-        // Detect newly appearing notifications
-        const currentKeys = notifications.map(getNotificationKey);
-
-        if (!notificationBaselineLoaded) {
-
-            // Initial loading: establish baseline without playing sound
-            currentKeys.forEach(key => notifiedSchedules.add(key));
-
-            notificationBaselineLoaded = true;
-
-        } else {
-
-            let hasNewNotification = false;
-
-            currentKeys.forEach(key => {
-
-                if (!notifiedSchedules.has(key)) {
-                    notifiedSchedules.add(key);
-                    hasNewNotification = true;
-                }
-
-            });
-
-            // Play only once when a new notification appears
-            if (hasNewNotification) {
-                playNotificationSound();
-            }
-        }
-
-        // Display notifications
         renderNotifications(notifications);
-
-    } catch(error) {
+    }catch(error){
         console.error("Notification loading error:", error);
     }
 }
-
-
-// Display notifications
-function renderNotifications(notifications) {
-
-    if(notifications.length === 0) {
-        notificationList.innerHTML =
-            '<p class="notification-empty">No upcoming notifications.</p>';
-        return;
-    }
-
-    notificationList.innerHTML = notifications.map(n => {
-
-        const p = n.priority || 1;
-
-        const priorityClass =
-            p >= 4 ? "high-priority" :
-            p === 3 ? "medium-priority" : "";
-
-        const icon =
-            p >= 4 ? "fa-exclamation-triangle" :
-            p === 3 ? "fa-clock" :
-            "fa-check-circle";
-
-        return `
-            <div class="notification-item ${priorityClass}">
-
-                <div class="notification-item-icon">
-                    <i class="fa-solid ${icon}"></i>
-                </div>
-
-                <div class="notification-item-content">
-
-                    <h4>${n.subjectName || "Task"}</h4>
-
-                    <p>${n.description || "No description"}</p>
-
-                    <p>${n.location ? "📍 " + n.location : ""}</p>
-
-                    <p class="notification-item-time">
-                        ⏰ ${formatTime(n.startTime)} -
-                        ${formatTime(n.endTime)} • ${n.day}
-                    </p>
-
-                </div>
-
-            </div>
-        `;
-
-    }).join("");
-}
-
-
-// Open notification dropdown
-notificationBtn?.addEventListener("click", (e) => {
-
-    e.stopPropagation();
-
-    notificationDropdown.style.display =
-        notificationDropdown.style.display === "block"
-            ? "none"
-            : "block";
-
-    if(notificationDropdown.style.display === "block") {
-        loadNotifications();
-    }
-
-});
-
-
-// Close notification dropdown
-closeNotifications?.addEventListener("click", (e) => {
-
-    e.stopPropagation();
-
-    notificationDropdown.style.display = "none";
-
-});
-
-
-// Close when clicking outside
-document.addEventListener("click", (e) => {
-
-    if(
-        !notificationBtn.contains(e.target) &&
-        !notificationDropdown.contains(e.target)
-    ) {
-        notificationDropdown.style.display = "none";
-    }
-
-});
-
-
-// Check notifications every 60 seconds
-notificationInterval = setInterval(loadNotifications, 60000);
-
-// Initial notification loading
-loadNotifications();
-
 
 function renderNotifications(notifications){
     if(notifications.length === 0){
