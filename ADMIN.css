@@ -349,6 +349,7 @@ body{
     width: 600px;
     height: 420px;
     padding: 20px;
+    left: 50px;
     background: #1e3a8a;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 14px;
