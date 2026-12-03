@@ -178,6 +178,8 @@ public void init(){
                 detail.put("secondPriorityRank", cp.secondSchedule.priorityRank);
                 detail.put("higherPriority", cp.higherPriority);
                 detail.put("lowerPriority", cp.lowerPriority);
+                detail.put("recommendedScheduleId", cp.recommendedSchedule.id);
+                detail.put("recommendationReason", cp.recommendationReason);
                 conflictDetails.add(detail);
             }
             Map<String, Object> response = new HashMap<>();

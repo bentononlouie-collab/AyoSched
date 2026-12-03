@@ -124,27 +124,13 @@ async function checkScheduleConflicts(){
                     alert("Student ID not found. Please log in again.");
                     return;
                 }
-
                 await loadStudentSchedules();
-                const newest = allSchedules.reduce((a, b) => (a.id > b.id ? a : b));
-                const recommendedSet = new Set(recommendedScheduleIds.map(Number));
-                const recommendedConflict = conflicts.find(pair =>
-    recommendedSet.has(Number(pair.firstScheduleId)) ||
-    recommendedSet.has(Number(pair.secondScheduleId))
-);
-                const selectedConflict = recommendedConflict ||
-    conflicts.find(pair =>
-        Number(pair.firstScheduleId) === Number(newest.id) ||
-        Number(pair.secondScheduleId) === Number(newest.id)
-    ) || conflicts[0];
-                const recommendedId = recommendedConflict
-    ? (
-        recommendedSet.has(Number(recommendedConflict.firstScheduleId))
-            ? recommendedConflict.firstScheduleId
-            : recommendedConflict.secondScheduleId
-    )
-    : newest.id;
-                showConflictCard(selectedConflict, recommendedId)
+
+const selectedConflict = conflicts[0];
+
+const recommendedId = selectedConflict.recommendedScheduleId;
+
+showConflictCard(selectedConflict, recommendedId);
         }catch(error){
             console.error("Conflict Check Error: ", error);
             alert("Unable to connect to the conflict checker.");

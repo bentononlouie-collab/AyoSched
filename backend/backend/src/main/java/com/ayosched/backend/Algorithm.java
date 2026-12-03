@@ -37,28 +37,52 @@ public class Algorithm{
         }
     }
 
-    public static class ConflictPair{
-        public ScheduleEntry firstSchedule;
-        public ScheduleEntry secondSchedule;
-        public int firstPriority;
-        public int secondPriority;
-        public String higherPriority;
-        public String lowerPriority;
+    public static class ConflictPair {
+    public ScheduleEntry firstSchedule;
+    public ScheduleEntry secondSchedule;
+    public int firstPriority;
+    public int secondPriority;
+    public String higherPriority;
+    public String lowerPriority;
 
-        public ConflictPair(ScheduleEntry first, ScheduleEntry second){
-            this.firstSchedule = first;
-            this.secondSchedule = second;
-            this.firstPriority = first.priority;
-            this.secondPriority = second.priority;
-            if(first.priority >= second.priority){
-                this.higherPriority = first.subjectName;
-                this.lowerPriority = second.subjectName;
+    public ScheduleEntry recommendedSchedule;
+    public String recommendationReason;
+
+    public ConflictPair(ScheduleEntry first, ScheduleEntry second) {
+        this.firstSchedule = first;
+        this.secondSchedule = second;
+        this.firstPriority = first.priority;
+        this.secondPriority = second.priority;
+
+        if (first.priority > second.priority) {
+            this.higherPriority = first.subjectName;
+            this.lowerPriority = second.subjectName;
+            this.recommendedSchedule = second;
+            this.recommendationReason = "Lower priority";
+
+        } else if (second.priority > first.priority) {
+            this.higherPriority = second.subjectName;
+            this.lowerPriority = first.subjectName;
+            this.recommendedSchedule = first;
+            this.recommendationReason = "Lower priority";
+
+        } else {
+            this.higherPriority = "Same priority";
+            this.lowerPriority = "Same priority";
+
+            if (first.startTime.isAfter(second.startTime)) {
+                this.recommendedSchedule = first;
+            } else if (second.startTime.isAfter(first.startTime)) {
+                this.recommendedSchedule = second;
             } else {
-                this.higherPriority = second.subjectName;
-                this.lowerPriority = first.subjectName;
+                this.recommendedSchedule =
+                    first.id >= second.id ? first : second;
             }
+
+            this.recommendationReason = "Same priority - later schedule";
         }
     }
+}
 
     public static class AllocationResult{
         public List<ScheduleEntry>allocatedSchedules = new ArrayList<>();
