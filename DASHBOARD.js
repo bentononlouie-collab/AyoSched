@@ -128,7 +128,24 @@ async function checkScheduleConflicts(){
 
 const selectedConflict = conflicts[0];
 
-const recommendedId = selectedConflict.recommendedScheduleId;
+const pairIds = [
+    Number(selectedConflict.firstScheduleId),
+    Number(selectedConflict.secondScheduleId)
+];
+
+const recommendedId =
+    selectedConflict.recommendedScheduleId ??
+    pairIds.find(id =>
+        recommendedScheduleIds.some(
+            recommendedId => Number(recommendedId) === id
+        )
+    );
+
+if (!recommendedId) {
+    console.error("Recommended schedule ID not found:", data);
+    alert("Unable to identify the recommended schedule.");
+    return;
+}
 
 showConflictCard(selectedConflict, recommendedId);
         }catch(error){
@@ -678,6 +695,67 @@ async function showConflictCard(pair, recommendedId){
 
     const minutes = toMinutes(s.endTime) - toMinutes(s.startTime);
 
+    // Use only the two schedules involved in this conflict
+const scheduleA = first;
+const scheduleB = second;
+
+// Convert their times into minutes
+const startA = toMinutes(scheduleA.startTime);
+const endA = toMinutes(scheduleA.endTime);
+const startB = toMinutes(scheduleB.startTime);
+const endB = toMinutes(scheduleB.endTime);
+
+// Check whether both schedules have the same date
+const dateA = String(scheduleA.scheduleDate || "").slice(0, 10);
+const dateB = String(scheduleB.scheduleDate || "").slice(0, 10);
+const sameDate = dateA !== "" && dateA === dateB;
+
+// Calculate the overlapping period
+const overlapStart = Math.max(startA, startB);
+const overlapEnd = Math.min(endA, endB);
+const overlapDuration = Math.max(0, overlapEnd - overlapStart);
+
+// Check the actual conflict formula
+const timeOverlap = startA < endB && startB < endA;
+const isConflict = sameDate && timeOverlap;
+
+// Get the priorities calculated by the backend
+const priorityA = Number(pair.firstPriority ?? scheduleA.priority ?? 1);
+const priorityB = Number(pair.secondPriority ?? scheduleB.priority ?? 1);
+
+// Format calculated minutes as a readable time
+function formatAlgorithmTime(value) {
+    const hours = Math.floor(value / 60);
+    const mins = value % 60;
+
+    return formatTime(
+        `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}`
+    );
+}
+
+// Explain why the recommended schedule was selected
+let recommendationExplanation = pair.recommendationReason || "";
+
+if (!recommendationExplanation) {
+    if (priorityA !== priorityB) {
+        recommendationExplanation =
+            priorityA < priorityB
+                ? `${scheduleA.subjectName} has the lower priority (${priorityA}) compared with ${scheduleB.subjectName} (${priorityB}).`
+                : `${scheduleB.subjectName} has the lower priority (${priorityB}) compared with ${scheduleA.subjectName} (${priorityA}).`;
+    } else {
+    const recommendedStart = toMinutes(s.startTime);
+    const otherStart = toMinutes(other.startTime);
+
+    if (recommendedStart > otherStart) {
+        recommendationExplanation =
+            `Both schedules have equal priority (${priorityA}). The system selects ${s.subjectName} because it starts later (${formatTime(s.startTime)}) than ${other.subjectName} (${formatTime(other.startTime)}).`;
+    } else {
+        recommendationExplanation =
+            `Both schedules have equal priority (${priorityA}). The system selected ${s.subjectName} using its equal-priority tie-breaking rule.`;
+    }
+}
+}
+
     try {
 
         const res = await fetch(
@@ -772,6 +850,93 @@ overlay.innerHTML = `
                 </div>
             </div>
         </div>
+
+        <!-- ALGORITHM EXPLANATION -->
+<div class="conflict-section">
+    <details class="conflict-algorithm">
+        <summary>
+            <strong>
+                <i class="fa-solid fa-calculator"></i>
+                How the Algorithm Works
+            </strong>
+            <span class="algorithm-toggle">View Formula</span>
+        </summary>
+
+        <div class="algorithm-content">
+
+            <h4>Step 1: Conflict Detection</h4>
+
+            <p>
+                The system checks whether both schedules occur on the
+                same date and overlap in time.
+            </p>
+
+            <div class="algorithm-formula">
+                Same Date AND (SA &lt; EB AND SB &lt; EA)
+            </div>
+
+            <p>
+                ${scheduleA.subjectName}: 
+                ${formatTime(scheduleA.startTime)} &lt;
+                ${formatTime(scheduleB.endTime)}
+                = ${startA < endB ? "TRUE" : "FALSE"}
+            </p>
+
+            <p>
+                ${scheduleB.subjectName}:
+                ${formatTime(scheduleB.startTime)} &lt;
+                ${formatTime(scheduleA.endTime)}
+                = ${startB < endA ? "TRUE" : "FALSE"}
+            </p>
+
+            <p>
+                Same date: ${sameDate ? "TRUE" : "FALSE"}
+            </p>
+
+            <div class="algorithm-result">
+                Conflict detected: <strong>${isConflict ? "YES" : "NO"}</strong>
+            </div>
+
+            <h4>Step 2: Calculate Overlapping Time</h4>
+
+            <p>
+                The overlap begins at the later starting time and ends
+                at the earlier ending time.
+            </p>
+
+            <div class="algorithm-formula">
+                Overlap Start: ${formatAlgorithmTime(overlapStart)}<br>
+                Overlap End: ${formatAlgorithmTime(overlapEnd)}<br>
+                Overlapping Duration: ${overlapDuration} minutes
+            </div>
+
+            <h4>Step 3: Compare Priority Levels</h4>
+
+            <p>
+                ${scheduleA.subjectName}: Priority ${priorityA}
+            </p>
+
+            <p>
+                ${scheduleB.subjectName}: Priority ${priorityB}
+            </p>
+
+            <p>
+                A higher priority number means a higher priority.
+                Priority 5 is the highest.
+            </p>
+
+            <h4>Step 4: Recommendation</h4>
+
+            <p>${recommendationExplanation}</p>
+
+            <div class="algorithm-result">
+                Recommended schedule for adjustment:
+                <strong>${s.subjectName}</strong>
+            </div>
+
+        </div>
+    </details>
+</div>
 
         <!-- AVAILABLE TIME SLOTS -->
         <div class="conflict-section">
