@@ -382,6 +382,50 @@ const closeNotifications = document.getElementById("closeNotifications");
 
 let notificationInterval;
 
+
+// --- Notification Sound ---
+let notificationAudio = null;
+let previousNotificationKeys = null;
+
+function unlockNotificationAudio(){
+    if(!notificationAudio){
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if(AudioContext){
+            notificationAudio = new AudioContext();
+        }
+    }
+
+    if(notificationAudio?.state === "suspended"){
+        notificationAudio.resume();
+    }
+}
+
+// Unlock audio after the user's first interaction
+document.addEventListener("click", unlockNotificationAudio, { once: true });
+
+function playNotificationSound(){
+    if(!notificationAudio || notificationAudio.state !== "running") return;
+
+    const oscillator = notificationAudio.createOscillator();
+    const gain = notificationAudio.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(880, notificationAudio.currentTime);
+
+    gain.gain.setValueAtTime(0.25, notificationAudio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        notificationAudio.currentTime + 0.4
+    );
+
+    oscillator.connect(gain);
+    gain.connect(notificationAudio.destination);
+
+    oscillator.start();
+    oscillator.stop(notificationAudio.currentTime + 0.4);
+}
+
+
 async function loadNotifications(){
     const studentId = localStorage.getItem("studentId");
     if(!studentId) return;
@@ -391,9 +435,27 @@ async function loadNotifications(){
             credentials: 'include'
         });
         if(!response.ok) return;
-        const notifications = await response.json();
+       
+const notifications = await response.json();
 
-        notificationCount.textContent = notifications.length;
+// Identify notifications that have newly appeared
+const currentNotificationKeys = new Set(
+    notifications.map(n => n.id ?? JSON.stringify(n))
+);
+
+if(previousNotificationKeys !== null){
+    const hasNewNotification = [...currentNotificationKeys]
+        .some(key => !previousNotificationKeys.has(key));
+
+    if(hasNewNotification){
+        playNotificationSound();
+    }
+}
+
+previousNotificationKeys = currentNotificationKeys;
+
+notificationCount.textContent = notifications.length;
+
         notificationCount.style.display = notifications.length > 0 ? "flex" : "none";
 
         renderNotifications(notifications);
