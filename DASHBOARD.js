@@ -57,6 +57,7 @@ document.getElementById("scheduleForm").addEventListener("submit", async functio
                     document.getElementById("scheduleForm").reset();
 
 await loadStudentSchedules();
+await loadNotifications();
 checkScheduleConflicts();
                 }else{
                     alert(result.message);
@@ -526,7 +527,7 @@ document.addEventListener("click", (e) => {
 });
 
 // Poll notifications every 60 seconds
-notificationInterval = setInterval(loadNotifications, 60000);
+notificationInterval = setInterval(loadNotifications, 10000);
 loadNotifications();
 
 
