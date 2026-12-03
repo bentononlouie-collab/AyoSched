@@ -82,7 +82,14 @@
         <input type="text" id="scheduleType" placeholder="Lecture...">
 
         <h3 class="Type1">Priority Level</h3>
-        <input type="text" id="priorityLevel" placeholder="1...">
+<select id="priorityLevel" required>
+    <option value="" disabled selected>Select Priority Level</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+</select>
 
         <div class="Priorities-actions">
             <button type="button" id="priorityCancelBtn" class="Cancel">

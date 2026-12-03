@@ -437,6 +437,21 @@ body{
     color: white;
 }
 
+/* PRIORITY LEVEL DROPDOWN */
+#priorityLevel {
+    cursor: pointer;
+}
+
+#priorityLevel:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(147,197,253,0.15);
+}
+
+#priorityLevel option {
+    background: #1e3a8a;
+    color: white;
+}
+
 /* Color picker */
 
 #catColor {
