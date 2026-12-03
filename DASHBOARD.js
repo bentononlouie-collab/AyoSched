@@ -433,8 +433,6 @@ function testNotificationSound(){
     }, 300);
 }
 
-
-let previousNotificationKeys = null;
 let pendingNotificationSound = false;
 
 async function loadNotifications(){
