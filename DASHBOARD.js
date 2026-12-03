@@ -434,28 +434,49 @@ function testNotificationSound(){
 }
 
 
+let previousNotificationKeys = null;
+let pendingNotificationSound = false;
+
 async function loadNotifications(){
     const studentId = localStorage.getItem("studentId");
     if(!studentId) return;
 
     try{
-        const response = await fetch(`https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`, {
-            credentials: 'include'
-        });
+        const response = await fetch(
+            `https://ayosched.onrender.com/api/student/schedules/upcoming?studentId=${studentId}&minutesAhead=30`,
+            { credentials: 'include' }
+        );
+
         if(!response.ok) return;
-       
-const notifications = await response.json();
 
-// Play sound if notifications are present
-if(notifications.length > 0){
-    playNotificationSound();
-}
+        const notifications = await response.json();
 
-notificationCount.textContent = notifications.length;
+        // Detect newly appearing schedules
+        const currentNotificationKeys = new Set(
+            notifications.map(n => n.id ?? JSON.stringify(n))
+        );
 
-        notificationCount.style.display = notifications.length > 0 ? "flex" : "none";
+        if(previousNotificationKeys !== null){
+            const hasNewNotification = [...currentNotificationKeys]
+                .some(key => !previousNotificationKeys.has(key));
+
+            if(hasNewNotification){
+                if(notificationAudio?.state === "running"){
+                    playNotificationSound();
+                } else {
+                    pendingNotificationSound = true;
+                }
+            }
+        }
+
+        previousNotificationKeys = currentNotificationKeys;
+
+        notificationCount.textContent = notifications.length;
+        notificationCount.style.display =
+            notifications.length > 0 ? "flex" : "none";
 
         renderNotifications(notifications);
+
     }catch(error){
         console.error("Notification loading error:", error);
     }
@@ -1400,3 +1421,17 @@ scheduleCategorySelect.addEventListener("change", loadScheduleTypes);
 
 // Load the default category's schedule types
 loadScheduleTypes();
+
+document.addEventListener("click", async () => {
+    unlockNotificationAudio();
+
+    if(pendingNotificationSound){
+        pendingNotificationSound = false;
+
+        if(notificationAudio?.state === "suspended"){
+            await notificationAudio.resume();
+        }
+
+        playNotificationSound();
+    }
+});
