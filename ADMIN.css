@@ -879,3 +879,155 @@ body{
     }
 
 }
+
+
+/* ==========================================
+   PRIORITY MANAGEMENT - DESKTOP LAYOUT
+========================================== */
+
+.Priority-layout {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(820px, calc(100% - 40px));
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* ASSIGN PRIORITY PANEL */
+
+.Priority-layout .Priorities {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 600px;
+    margin: 0;
+}
+
+/* ASSIGNED PRIORITY PANEL */
+
+.Assigned-Priorities {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    padding: 20px;
+
+    background: #1e3a8a;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+
+    color: white;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.Assigned-Priorities h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ASSIGNED PRIORITY LIST */
+
+#priorityList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+/* SCROLLBAR */
+
+.Assigned-Priorities::-webkit-scrollbar {
+    width: 6px;
+}
+
+.Assigned-Priorities::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+    .Priority-layout {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+
+        width: calc(100% - 30px);
+        max-width: 500px;
+
+        margin: 100px auto 25px;
+
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .Priority-layout .Priorities {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+    }
+
+    .Assigned-Priorities {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+    }
+
+}
+
+/* ==========================================
+   SMALL PHONES
+========================================== */
+
+@media screen and (max-width: 380px) {
+
+    .Priority-layout {
+        width: calc(100% - 20px);
+        margin-top: 90px;
+    }
+
+    .Priority-layout .Priorities {
+        padding: 14px;
+    }
+
+    .Assigned-Priorities {
+        padding: 14px;
+    }
+
+}
+
+/* ==========================================
+   TABLETS
+========================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    .Priority-layout {
+        width: calc(100% - 40px);
+        gap: 15px;
+    }
+
+    .Priority-layout .Priorities {
+        height: 600px;
+    }
+
+}
+

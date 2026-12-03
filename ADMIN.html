@@ -65,24 +65,43 @@
             </div>
         </div>
     </div>
-    <div class = "Priorities">
-        <h1> Assign Priority Level </h1>
-        <h3 class = "Type"> Category </h3>
-            <select id = "priorityCategory">
-                <option value = "educational"> Academic </option>
-                <option value = "personal"> Personal </option>
-            </select>
-        <h3 class = "Type"> Schedule Type </h3>
-        <input type = "text" id = "scheduleType" placeholder = "Lecture...">
-        <h3 class = "Type1"> Priority Level </h3>
-        <input type = "text" id = "priorityLevel" placeholder = "1...">
-        <div class = "Priorities-actions">
-            <button type = "button" id = "priorityCancelBtn" class = "Cancel"> Cancel </button>
-            <button type = "button" id = "prioritySaveBtn" class = "Save"> Save </button>
+    
+<div class="Priority-layout">
+
+    <!-- ASSIGN PRIORITY PANEL -->
+    <div class="Priorities">
+        <h1>Assign Priority Level</h1>
+
+        <h3 class="Type">Category</h3>
+        <select id="priorityCategory">
+            <option value="educational">Academic</option>
+            <option value="personal">Personal</option>
+        </select>
+
+        <h3 class="Type">Schedule Type</h3>
+        <input type="text" id="scheduleType" placeholder="Lecture...">
+
+        <h3 class="Type1">Priority Level</h3>
+        <input type="text" id="priorityLevel" placeholder="1...">
+
+        <div class="Priorities-actions">
+            <button type="button" id="priorityCancelBtn" class="Cancel">
+                Cancel
+            </button>
+            <button type="button" id="prioritySaveBtn" class="Save">
+                Save
+            </button>
         </div>
-        <h2> Assigned Priority </h2>
-        <div id = "priorityList"></div>
     </div>
+
+    <!-- ASSIGNED PRIORITY PANEL -->
+    <div class="Assigned-Priorities">
+        <h2>Assigned Priority</h2>
+        <div id="priorityList"></div>
+    </div>
+
+</div>
+
     <script src = "ADMIN.js"></script>
 </body>
 </html>
