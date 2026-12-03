@@ -362,15 +362,7 @@ body{
 /* Individual panel positions */
 
 .Priorities {
-    left: 18px;
-}
-
-.Admin-Categories {
-    left: 640px;
-}
-
-.Admin-ScheduleTimes {
-    left: 1262px;
+    left: 50px;
 }
 
 /* Main headings */
