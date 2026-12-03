@@ -425,6 +425,14 @@ function playNotificationSound(){
     oscillator.stop(notificationAudio.currentTime + 0.4);
 }
 
+function testNotificationSound(){
+    unlockNotificationAudio();
+
+    setTimeout(() => {
+        playNotificationSound();
+    }, 300);
+}
+
 
 async function loadNotifications(){
     const studentId = localStorage.getItem("studentId");
