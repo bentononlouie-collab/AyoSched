@@ -1691,32 +1691,28 @@ document.addEventListener("click", async () => {
     }
 
     // Open calendar
-function openAddCalendar(event) {
-    event.stopPropagation();
+    dateInput.addEventListener("click", (event) => {
+        event.stopPropagation();
 
-    if (dateCalendar.style.display === "block") {
-        dateCalendar.style.display = "none";
-        return;
-    }
+        if (dateCalendar.style.display === "block") {
+            dateCalendar.style.display = "none";
+            return;
+        }
 
-    if (dateInput.value) {
-        const [year, month] = dateInput.value.split("-").map(Number);
+        // Display the currently selected month
+        if (dateInput.value) {
+            const [year, month] = dateInput.value.split("-").map(Number);
 
-        calendarYear = year;
-        calendarMonth = month - 1;
-    } else {
-        calendarYear = new Date().getFullYear();
-        calendarMonth = new Date().getMonth();
-    }
+            calendarYear = year;
+            calendarMonth = month - 1;
+        } else {
+            calendarYear = new Date().getFullYear();
+            calendarMonth = new Date().getMonth();
+        }
 
-    displayAddCalendar();
-    dateCalendar.style.display = "block";
-}
-
-dateInput.addEventListener("click", openAddCalendar);
-
-document.getElementById("addOpenCalendar")
-    ?.addEventListener("click", openAddCalendar);
+        displayAddCalendar();
+        dateCalendar.style.display = "block";
+    });
 
     // Previous month
     prevButton.addEventListener("click", (event) => {
