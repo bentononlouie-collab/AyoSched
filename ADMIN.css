@@ -13,7 +13,7 @@ html, body {
 
 body{
     overflow-y: hidden;
-    background: linear-gradient(to bottom, #0f172a, #1e3a8a, #312e81);
+    background: linear-gradient(to bottom, #0f172a, #151b54);
 }
 
 .Admin-logo{
