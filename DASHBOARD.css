@@ -3108,7 +3108,8 @@ input:-webkit-autofill:focus{
     display: none;
     position: absolute;
     top: calc(100% + 10px);
-    left: 0;
+    right: 0;
+    left: auto;
     width: 320px;
     max-width: 90vw;
     padding: 18px;
