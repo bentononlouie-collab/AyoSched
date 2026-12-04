@@ -1789,3 +1789,29 @@ document.addEventListener("click", async () => {
         });
 
 })();
+
+document.getElementById("addOpenCalendar")
+    ?.addEventListener("click", (event) => {
+
+        event.stopPropagation();
+
+        if (dateCalendar.style.display === "block") {
+            dateCalendar.style.display = "none";
+            return;
+        }
+
+        if (dateInput.value) {
+            const [year, month] = dateInput.value.split("-").map(Number);
+
+            if (year && month >= 1 && month <= 12) {
+                calendarYear = year;
+                calendarMonth = month - 1;
+            }
+        } else {
+            calendarYear = new Date().getFullYear();
+            calendarMonth = new Date().getMonth();
+        }
+
+        displayAddCalendar();
+        dateCalendar.style.display = "block";
+    });

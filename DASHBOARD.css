@@ -3240,3 +3240,30 @@ input:-webkit-autofill:focus{
 #addTodayDate:hover {
     background: #1d4ed8;
 }
+
+
+.date-picker-container {
+    position: relative;
+    width: 100%;
+}
+
+#scheduleDate {
+    padding-right: 45px;
+}
+
+.date-icon-button {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.date-icon-button:hover {
+    color: #38bdf8;
+}
