@@ -59,10 +59,52 @@
         <div class = "ADD-LOCATION">
             <input type = "text" id = "location" placeholder = "Enter Location">
         </div>
-        <h1 class = "ADD-TITLE4"> Date </h1>
-        <div class = "ADD-DAY">
-            <input type = "date" id = "scheduleDate" placeholder = "Select date">
+        
+<h1 class="ADD-TITLE4"> Date </h1>
+<div class="ADD-DAY date-picker-container">
+
+    <input
+        type="text"
+        id="scheduleDate"
+        placeholder="Select date"
+        readonly
+        required
+    >
+
+    <div class="custom-date-calendar" id="addScheduleCalendar">
+
+        <div class="custom-date-header">
+            <button type="button" id="addPrevMonth">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <h3 id="addCalendarMonth">December 2026</h3>
+
+            <button type="button" id="addNextMonth">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
         </div>
+
+        <div class="custom-date-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
+
+        <div class="custom-date-days" id="addCalendarDays"></div>
+
+        <div class="custom-date-footer">
+            <button type="button" id="addClearDate">Clear</button>
+            <button type="button" id="addTodayDate">Today</button>
+        </div>
+
+    </div>
+</div>
+
         <h1 class = "ADD-TITLE5"> Schedule Type </h1>
         <div class = "ADD-SCHEDULE-TYPE">
             <select id = "scheduleType">
