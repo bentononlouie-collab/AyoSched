@@ -13,7 +13,7 @@ html, body {
 
 body{
     overflow-y: hidden;
-    background: #f5f7fa;
+    background: linear-gradient(to bottom, #0f172a, #1e3a8a, #312e81);
 }
 
 .Admin-logo{
@@ -350,11 +350,11 @@ body{
     height: 420px;
     padding: 20px;
     left: 50px;
-    border-radius: 15px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    backdrop-filter: blur(10px);
-    color: #0f2a4a;
+    background: #1e3a8a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    color: white;
     box-sizing: border-box;
     overflow-y: auto;
     cursor: default;
@@ -394,7 +394,7 @@ body{
 .ScheduleTime-form h3 {
     font-size: 14px;
     font-weight: 600;
-    color:#0f172a;
+    color: rgba(255,255,255,0.9);
     margin: 8px 0 2px;
     position: static;
 }
@@ -570,19 +570,19 @@ body{
     width: 100% !important;
     height: 40px !important;
     padding: 12px 16px !important;
+    background: #1e3a8a !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
     color: white !important;
     font-size: 14px !important;
     outline: none !important;
     cursor: pointer !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
     box-sizing: border-box !important;
     appearance: none !important;
     -webkit-appearance: none !important;
     -moz-appearance: none !important;
     background-image: none !important;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
 }
 
 #priorityCategory option{
