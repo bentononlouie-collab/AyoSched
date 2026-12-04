@@ -1691,28 +1691,32 @@ document.addEventListener("click", async () => {
     }
 
     // Open calendar
-    dateInput.addEventListener("click", (event) => {
-        event.stopPropagation();
+function openAddCalendar(event) {
+    event.stopPropagation();
 
-        if (dateCalendar.style.display === "block") {
-            dateCalendar.style.display = "none";
-            return;
-        }
+    if (dateCalendar.style.display === "block") {
+        dateCalendar.style.display = "none";
+        return;
+    }
 
-        // Display the currently selected month
-        if (dateInput.value) {
-            const [year, month] = dateInput.value.split("-").map(Number);
+    if (dateInput.value) {
+        const [year, month] = dateInput.value.split("-").map(Number);
 
-            calendarYear = year;
-            calendarMonth = month - 1;
-        } else {
-            calendarYear = new Date().getFullYear();
-            calendarMonth = new Date().getMonth();
-        }
+        calendarYear = year;
+        calendarMonth = month - 1;
+    } else {
+        calendarYear = new Date().getFullYear();
+        calendarMonth = new Date().getMonth();
+    }
 
-        displayAddCalendar();
-        dateCalendar.style.display = "block";
-    });
+    displayAddCalendar();
+    dateCalendar.style.display = "block";
+}
+
+dateInput.addEventListener("click", openAddCalendar);
+
+document.getElementById("addOpenCalendar")
+    ?.addEventListener("click", openAddCalendar);
 
     // Previous month
     prevButton.addEventListener("click", (event) => {
@@ -1789,29 +1793,3 @@ document.addEventListener("click", async () => {
         });
 
 })();
-
-document.getElementById("addOpenCalendar")
-    ?.addEventListener("click", (event) => {
-
-        event.stopPropagation();
-
-        if (dateCalendar.style.display === "block") {
-            dateCalendar.style.display = "none";
-            return;
-        }
-
-        if (dateInput.value) {
-            const [year, month] = dateInput.value.split("-").map(Number);
-
-            if (year && month >= 1 && month <= 12) {
-                calendarYear = year;
-                calendarMonth = month - 1;
-            }
-        } else {
-            calendarYear = new Date().getFullYear();
-            calendarMonth = new Date().getMonth();
-        }
-
-        displayAddCalendar();
-        dateCalendar.style.display = "block";
-    });
