@@ -354,7 +354,7 @@ body{
     background: #ffffff;
     border: 1px solid #e2e8f0;
     backdrop-filter: blur(10px);
-    color: white;
+    color: #0f2a4a;
     box-sizing: border-box;
     overflow-y: auto;
     cursor: default;
