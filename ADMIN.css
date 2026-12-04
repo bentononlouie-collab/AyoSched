@@ -1,4 +1,5 @@
-*{
+
+* {
     box-sizing: border-box;
 }
 
@@ -11,14 +12,18 @@ html, body {
     overflow-x: hidden;
 }
 
-body{
+body {
     overflow-y: hidden;
-    background: linear-gradient(to bottom, #0f172a, #151b54);
+    background: linear-gradient(135deg, #0f172a, #172554, #312e81);
 }
 
-.Admin-logo{
+/* =================================
+   ADMIN LOGO
+================================= */
+
+.Admin-logo {
     font-size: 26px;
-    color: #ffffff;
+    color: #f8fafc;
     left: 20px;
     position: absolute;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
@@ -28,9 +33,9 @@ body{
     top: 20px;
 }
 
-.Ayo{
+.Ayo {
     font-size: 26px;
-    color: #ffffff;
+    color: #f8fafc;
     text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
     left: 60px;
     position: absolute;
@@ -39,58 +44,60 @@ body{
     cursor: default;
 }
 
-.Sched{
+.Sched {
     font-size: 26px;
-    color: blue;
+    color: #818cf8;
     left: 105px;
     position: absolute;
     -webkit-text-stroke: 0.7px #142b55;
     cursor: default;
 }
 
-.Icon{
+/* =================================
+   PROFILE HEADER
+================================= */
+
+.Icon {
     width: 160px;
     height: 60px;
-    background: white;
+    background: rgba(30, 41, 59, 0.65);
     position: fixed;
     right: 15px;
     border-radius: 15px;
     top: 10px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-}
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 
-.Icon{
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 8px 14px;
-    border-radius: 15px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    color: white;
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    backdrop-filter: blur(14px);
+    color: #f8fafc;
     cursor: pointer;
     transition: 0.3s ease;
     width: max-content;
 }
 
-.Icon:hover{
-    background: rgba(255, 255, 255, 0.25);
+.Icon:hover {
+    background: rgba(51, 65, 85, 0.85);
 }
 
-.Profile{
+.Profile {
     width: 40px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(129, 140, 248, 0.2);
     font-size: 18px;
     position: relative;
+    overflow: hidden;
+    color: #e0e7ff;
 }
 
-#ProfileBtn{
+#ProfileBtn {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
@@ -103,114 +110,82 @@ body{
     align-items: center;
 }
 
-.User{
+.User {
     display: flex;
     flex-direction: column;
     gap: 3px;
 }
 
-#Name{
+#Name {
     font-size: 14px;
     font-weight: 600;
 }
 
-#Role{
+#Role {
     font-size: 12px;
     opacity: 0.7;
 }
 
-.Dropdown-arrow{
+.Dropdown-arrow {
     margin-left: 5px;
     font-size: 14px;
     flex-shrink: 0;
 }
 
-.Profile i{
+.Profile i {
     cursor: pointer;
 }
 
-.Dropdown-menu{
+/* =================================
+   DROPDOWN MENU
+================================= */
+
+.Dropdown-menu {
     display: none;
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
     width: 100%;
-    background: #1e3a8a;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #1e293b;
+    border: 1px solid rgba(129, 140, 248, 0.25);
     border-radius: 12px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     overflow: hidden;
     z-index: 100;
 }
 
-
-
-.Dropdown-menu.open{
+.Dropdown-menu.open {
     display: block;
 }
 
-.Dropdown-menu button{
+.Dropdown-menu button {
     width: 100%;
     padding: 12px 16px;
     background: none;
     border: 0;
-    color: white;
+    color: #f8fafc;
     text-align: left;
     cursor: pointer;
     font-size: 14px;
 }
 
-.Dropdown-menu button:hover{
-    background: rgba(255, 255, 255, 0.15);
+.Dropdown-menu button:hover {
+    background: rgba(129, 140, 248, 0.18);
 }
 
-.Settings-card{
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 280px;
-    padding: 16px;
-    background: #1e3a8a;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    z-index: 100;
-    cursor: default;
-}
-.Settings-card.open{ display: block; }
-.Settings-card h3{ margin: 0 0 8px; font-size: 16px; }
-.Settings-card label{ display: block; margin: 10px 0 4px; font-size: 12px; opacity: .8; }
-.Settings-card input{
-    width: 100%;
-    padding: 9px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    font-size: 14px;
-    outline: none;
-}
-.Settings-card input::placeholder{ color: rgba(255, 255, 255, 0.5); }
-.Settings-card input:focus{ border-color: white; }
-.Settings-msg{ min-height: 18px; margin: 10px 0 0; font-size: 12px; color: #fca5a5; }
-.Settings-msg.ok{ color: #86efac; }
-.Settings-actions{ display: flex; gap: 8px; margin-top: 8px; }
-.Settings-actions button{
-    flex: 1; padding: 9px; border: 0; border-radius: 8px;
-    background: rgba(255, 255, 255, 0.15); color: white; cursor: pointer;
-}
-#SaveBtn{ background: #3b82f6; }
+/* =================================
+   SETTINGS CARD
+================================= */
 
-.Settings-card{
+.Settings-card {
     display: none;
     position: absolute;
     top: calc(100% + 8px);
     right: 0;
     width: 300px;
     padding: 16px;
-    background: #1e3a8a;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #1e293b;
+    border: 1px solid rgba(129, 140, 248, 0.25);
     border-radius: 12px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     z-index: 100;
@@ -219,16 +194,23 @@ body{
     max-height: calc(100vh - 100px);
     overflow-y: auto;
 }
-.Settings-card.open{ display: flex; }
-.Settings-card > *{ flex-shrink: 0; }
 
-.Settings-header{
+.Settings-card.open {
+    display: flex;
+}
+
+.Settings-card > * {
+    flex-shrink: 0;
+}
+
+.Settings-header {
     display: flex;
     align-items: center;
     gap: 10px;
     margin-bottom: 14px;
 }
-.Back-btn{
+
+.Back-btn {
     width: 32px;
     height: 32px;
     display: flex;
@@ -236,38 +218,48 @@ body{
     justify-content: center;
     border: 0;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
+    background: rgba(129, 140, 248, 0.2);
+    color: #f8fafc;
     font-size: 14px;
     cursor: pointer;
 }
-.Back-btn:hover{ background: rgba(255, 255, 255, 0.3); }
-.Settings-title{ font-size: 18px; font-weight: 700; color: white; }
 
-.Settings-profile{
+.Back-btn:hover {
+    background: rgba(129, 140, 248, 0.4);
+}
+
+.Settings-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.Settings-profile {
     display: flex;
     align-items: center;
     gap: 12px;
     padding-bottom: 12px;
     margin-bottom: 4px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(129, 140, 248, 0.2);
 }
-.Settings-avatar{
+
+.Settings-avatar {
     position: relative;
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(129, 140, 248, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 24px;
-    color: white;
+    color: #e0e7ff;
     cursor: pointer;
     overflow: visible;
     flex-shrink: 0;
 }
-.Settings-avatar img{
+
+.Settings-avatar img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -275,67 +267,114 @@ body{
     object-fit: cover;
     border-radius: 50%;
 }
-.Avatar-edit{
+
+.Avatar-edit {
     position: absolute;
     bottom: -2px;
     left: auto;
     right: -2px;
     width: 24px;
     height: 24px;
-    background: #3b82f6;
+    background: #4f46e5;
     font-size: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 2;
     border-radius: 50%;
-    border: 2px solid #1e3a8a;
+    border: 2px solid #1e293b;
     color: white;
 }
-.Settings-user{ display: flex; flex-direction: column; gap: 2px; color: white; }
-.Settings-fullname{ font-size: 15px; font-weight: 600; }
-.Settings-role{ font-size: 12px; opacity: 0.7; }
 
-.Settings-card h3{ margin: 10px 0 4px; font-size: 16px; color: white; }
-.Settings-card label{
+.Settings-user {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #f8fafc;
+}
+
+.Settings-fullname {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.Settings-role {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.Settings-card h3 {
+    margin: 10px 0 4px;
+    font-size: 16px;
+    color: #f8fafc;
+}
+
+.Settings-card label {
     display: block;
     margin: 10px 0 4px;
     font-size: 12px;
-    color: white;
+    color: #e2e8f0;
     opacity: 0.8;
 }
+
 .Settings-card input[type="text"],
-.Settings-card input[type="password"]{
+.Settings-card input[type="password"] {
     width: 100%;
     padding: 9px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(148, 163, 184, 0.3);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
+    background: #172033;
+    color: #f8fafc;
     font-size: 14px;
     outline: none;
 }
-.Settings-card input::placeholder{ color: rgba(255, 255, 255, 0.5); }
-.Settings-card input:focus{ border-color: white; }
 
-.Settings-msg{ min-height: 18px; margin: 10px 0 0; font-size: 12px; color: #fca5a5; }
-.Settings-msg.ok{ color: #86efac; }
+.Settings-card input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
 
-.Settings-actions{ display: flex; gap: 8px; margin-top: 8px; }
-.Settings-actions button{
+.Settings-card input:focus {
+    border-color: #818cf8;
+}
+
+.Settings-msg {
+    min-height: 18px;
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #fca5a5;
+}
+
+.Settings-msg.ok {
+    color: #86efac;
+}
+
+.Settings-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.Settings-actions button {
     flex: 1;
     padding: 9px;
     border: 0;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(129, 140, 248, 0.2);
     color: white;
     cursor: pointer;
 }
-.Settings-actions button:hover{ background: rgba(255, 255, 255, 0.3); }
-#SaveBtn{ background: #3b82f6; }
-#SaveBtn:hover{ background: #2563eb; }
 
-.Profile{ overflow: hidden; }
+.Settings-actions button:hover {
+    background: rgba(129, 140, 248, 0.35);
+}
+
+#SaveBtn {
+    background: #4f46e5;
+}
+
+#SaveBtn:hover {
+    background: #6366f1;
+}
 
 /* =================================
    ADMIN MANAGEMENT PANELS
@@ -350,23 +389,23 @@ body{
     height: 420px;
     padding: 20px;
     left: 50px;
-    background: #1e3a8a;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: linear-gradient(145deg, #1e293b, #26345c);
+    border: 1px solid rgba(129, 140, 248, 0.25);
     border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    color: #f8fafc;
     box-sizing: border-box;
     overflow-y: auto;
     cursor: default;
 }
 
-/* Individual panel positions */
+/* INDIVIDUAL PANEL POSITIONS */
 
 .Priorities {
     left: 50px;
 }
 
-/* Main headings */
+/* MAIN HEADINGS */
 
 .Priorities h1,
 .Admin-Categories h1,
@@ -375,10 +414,10 @@ body{
     font-weight: 700;
     margin: 0 0 25px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 1px solid rgba(129, 140, 248, 0.25);
 }
 
-/* Form layout */
+/* FORM LAYOUT */
 
 .Category-form,
 .ScheduleTime-form {
@@ -387,19 +426,19 @@ body{
     gap: 8px;
 }
 
-/* Form labels */
+/* FORM LABELS */
 
 .Priorities h3,
 .Category-form h3,
 .ScheduleTime-form h3 {
     font-size: 14px;
     font-weight: 600;
-    color: rgba(255,255,255,0.9);
+    color: #e2e8f0;
     margin: 8px 0 2px;
     position: static;
 }
 
-/* Inputs and selects */
+/* INPUTS AND SELECTS */
 
 .Priorities input,
 .Category-form input,
@@ -409,10 +448,10 @@ body{
     width: 100%;
     height: 40px;
     padding: 9px 12px;
-    border: 1px solid rgba(255,255,255,0.25);
+    border: 1px solid rgba(148, 163, 184, 0.3);
     border-radius: 8px;
-    background: rgba(255,255,255,0.1);
-    color: white;
+    background: #172033;
+    color: #f8fafc;
     font-size: 14px;
     outline: none;
     box-sizing: border-box;
@@ -424,42 +463,74 @@ body{
 .Category-form select:focus,
 .ScheduleTime-form input:focus,
 .ScheduleTime-form select:focus {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 3px rgba(147,197,253,0.15);
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
 }
 
-/* Dropdown options */
+/* DROPDOWN OPTIONS */
 
 .Priorities select option,
 .Category-form select option,
 .ScheduleTime-form select option {
-    background: #1e3a8a;
-    color: white;
+    background: #1e293b;
+    color: #f8fafc;
 }
 
 /* PRIORITY LEVEL DROPDOWN */
+
 #priorityLevel {
     cursor: pointer;
 }
 
 #priorityLevel:focus {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 3px rgba(147,197,253,0.15);
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15);
 }
 
 #priorityLevel option {
-    background: #1e3a8a;
-    color: white;
+    background: #1e293b;
+    color: #f8fafc;
 }
 
-/* Color picker */
+/* COLOR PICKER */
 
 #catColor {
     padding: 4px;
     cursor: pointer;
 }
 
-/* Action buttons */
+/* PRIORITY CATEGORY DROPDOWN */
+
+#priorityCategory {
+    width: 100% !important;
+    height: 40px !important;
+    padding: 12px 16px !important;
+    background: #172033 !important;
+    border: 1px solid rgba(129, 140, 248, 0.35) !important;
+    border-radius: 12px !important;
+    color: #f8fafc !important;
+    font-size: 14px !important;
+    outline: none !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: none !important;
+}
+
+#priorityCategory option {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    padding: 12px 16px !important;
+}
+
+#priorityCategory:hover {
+    border-color: #818cf8 !important;
+}
+
+/* ACTION BUTTONS */
 
 .Priorities-actions,
 .Category-actions,
@@ -482,29 +553,29 @@ body{
     transition: 0.2s ease;
 }
 
-/* Cancel */
+/* CANCEL */
 
 .Cancel {
-    background: rgba(255,255,255,0.15);
-    color: white;
+    background: rgba(148, 163, 184, 0.15);
+    color: #e2e8f0;
 }
 
 .Cancel:hover {
-    background: rgba(255,255,255,0.25);
+    background: rgba(148, 163, 184, 0.3);
 }
 
-/* Save */
+/* SAVE */
 
 .Save {
-    background: #3b82f6;
+    background: #4f46e5;
     color: white;
 }
 
 .Save:hover {
-    background: #2563eb;
+    background: #6366f1;
 }
 
-/* Section headings */
+/* SECTION HEADINGS */
 
 .Priorities h2,
 .Admin-Categories h2,
@@ -513,10 +584,10 @@ body{
     font-weight: 700;
     margin: 25px 0 12px;
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 1px solid rgba(129, 140, 248, 0.25);
 }
 
-/* Assigned lists */
+/* ASSIGNED LISTS */
 
 #priorityList,
 #categoryList,
@@ -527,13 +598,15 @@ body{
     width: 100%;
 }
 
-.Priorities{
+.Priorities {
     position: absolute;
     left: 10px;
     top: 100px;
     width: 400px;
     height: 600px;
 }
+
+/* LIST ITEMS */
 
 .priority-item,
 .category-item,
@@ -543,14 +616,16 @@ body{
     justify-content: space-between;
     gap: 10px;
     padding: 10px 12px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(129, 140, 248, 0.08);
+    border: 1px solid rgba(129, 140, 248, 0.18);
     border-radius: 8px;
-    color: white;
+    color: #f8fafc;
     box-sizing: border-box;
 }
 
-.Admin-ScheduleTimes{
+/* CATEGORY AND SCHEDULE PANELS */
+
+.Admin-ScheduleTimes {
     position: absolute;
     left: 830px;
     top: 100px;
@@ -558,7 +633,7 @@ body{
     height: 600px;
 }
 
-.Admin-Categories{
+.Admin-Categories {
     position: absolute;
     left: 420px;
     top: 100px;
@@ -566,34 +641,7 @@ body{
     height: 600px;
 }
 
-#priorityCategory{
-    width: 100% !important;
-    height: 40px !important;
-    padding: 12px 16px !important;
-    background: #1e3a8a !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    border-radius: 12px !important;
-    color: white !important;
-    font-size: 14px !important;
-    outline: none !important;
-    cursor: pointer !important;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
-    box-sizing: border-box !important;
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    -moz-appearance: none !important;
-    background-image: none !important;
-}
-
-#priorityCategory option{
-    background: #1e3a8a !important;
-    color: white !important;
-    padding: 12px 16px !important;
-}
-
-#priorityCategory:hover{
-    border-color: rgba(255, 255, 255, 0.4) !important;
-}
+/* ITEM BUTTONS */
 
 .priority-item button,
 .category-item button,
@@ -601,18 +649,18 @@ body{
     padding: 7px 12px;
     border: none;
     border-radius: 6px;
-    background: rgba(255,255,255,0.18);
-    color: white;
+    background: rgba(129, 140, 248, 0.2);
+    color: #e0e7ff;
     cursor: pointer;
 }
 
 .priority-item button:hover,
 .category-item button:hover,
 .schedule-time-item button:hover {
-    background: rgba(255,255,255,0.3);
+    background: rgba(129, 140, 248, 0.4);
 }
 
-/* Scrollbar */
+/* SCROLLBARS */
 
 .Priorities::-webkit-scrollbar,
 .Admin-Categories::-webkit-scrollbar,
@@ -623,10 +671,83 @@ body{
 .Priorities::-webkit-scrollbar-thumb,
 .Admin-Categories::-webkit-scrollbar-thumb,
 .Admin-ScheduleTimes::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.3);
+    background: rgba(129, 140, 248, 0.4);
     border-radius: 10px;
 }
 
+/* ==========================================
+   PRIORITY MANAGEMENT - DESKTOP LAYOUT
+========================================== */
+
+.Priority-layout {
+    position: absolute;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(820px, calc(100% - 40px));
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* ASSIGN PRIORITY PANEL */
+
+.Priority-layout .Priorities {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 600px;
+    margin: 0;
+}
+
+/* ASSIGNED PRIORITY PANEL */
+
+.Assigned-Priorities {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    padding: 20px;
+
+    background: linear-gradient(145deg, #1e293b, #26345c);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+    color: #f8fafc;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.Assigned-Priorities h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(129, 140, 248, 0.25);
+}
+
+/* ASSIGNED PRIORITY LIST */
+
+#priorityList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+/* ASSIGNED PANEL SCROLLBAR */
+
+.Assigned-Priorities::-webkit-scrollbar {
+    width: 6px;
+}
+
+.Assigned-Priorities::-webkit-scrollbar-thumb {
+    background: rgba(129, 140, 248, 0.4);
+    border-radius: 10px;
+}
 
 /* ==========================================
    ADMIN PAGE - MOBILE RESPONSIVE
@@ -634,7 +755,6 @@ body{
 
 @media screen and (max-width: 768px) {
 
-    /* PAGE */
     html,
     body {
         width: 100%;
@@ -649,6 +769,7 @@ body{
     }
 
     /* LOGO */
+
     .Admin-logo {
         top: 17px;
         left: 15px;
@@ -666,6 +787,7 @@ body{
     }
 
     /* PROFILE HEADER */
+
     .Icon {
         position: fixed;
         top: 10px;
@@ -714,6 +836,7 @@ body{
     }
 
     /* PROFILE DROPDOWN */
+
     .Dropdown-menu {
         position: absolute;
         top: calc(100% + 8px);
@@ -723,6 +846,7 @@ body{
     }
 
     /* SETTINGS PANEL */
+
     .Settings-card {
         position: fixed;
         top: 68px;
@@ -750,7 +874,8 @@ body{
         font-size: 14px;
     }
 
-    /* ADD PRIORITY LEVEL PANEL */
+    /* PRIORITY PANEL */
+
     .Priorities {
         position: relative;
         top: auto;
@@ -786,6 +911,7 @@ body{
     }
 
     /* PRIORITY INPUTS */
+
     .Priorities input,
     .Priorities select {
         width: 100%;
@@ -799,6 +925,7 @@ body{
     }
 
     /* PRIORITY ACTION BUTTONS */
+
     .Priorities-actions {
         display: flex;
         gap: 8px;
@@ -811,6 +938,7 @@ body{
     }
 
     /* PRIORITY LIST */
+
     #priorityList {
         width: 100%;
         gap: 8px;
@@ -832,6 +960,36 @@ body{
         font-size: 12px;
     }
 
+    /* PRIORITY LAYOUT */
+
+    .Priority-layout {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+
+        width: calc(100% - 30px);
+        max-width: 500px;
+
+        margin: 100px auto 25px;
+
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .Priority-layout .Priorities {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+    }
+
+    .Assigned-Priorities {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+    }
 }
 
 /* ==========================================
@@ -875,6 +1033,18 @@ body{
         padding: 8px;
     }
 
+    .Priority-layout {
+        width: calc(100% - 20px);
+        margin-top: 90px;
+    }
+
+    .Priority-layout .Priorities {
+        padding: 14px;
+    }
+
+    .Assigned-Priorities {
+        padding: 14px;
+    }
 }
 
 /* ==========================================
@@ -893,148 +1063,6 @@ body{
         margin: 0 auto 120px;
     }
 
-}
-
-
-/* ==========================================
-   PRIORITY MANAGEMENT - DESKTOP LAYOUT
-========================================== */
-
-.Priority-layout {
-    position: absolute;
-    top: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    width: min(820px, calc(100% - 40px));
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    align-items: start;
-}
-
-/* ASSIGN PRIORITY PANEL */
-
-.Priority-layout .Priorities {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
-    height: 600px;
-    margin: 0;
-}
-
-/* ASSIGNED PRIORITY PANEL */
-
-.Assigned-Priorities {
-    position: relative;
-    width: 100%;
-    height: 600px;
-    padding: 20px;
-
-    background: #1e3a8a;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
-
-    color: white;
-    overflow-y: auto;
-    box-sizing: border-box;
-}
-
-.Assigned-Priorities h2 {
-    font-size: 17px;
-    font-weight: 700;
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
-}
-
-/* ASSIGNED PRIORITY LIST */
-
-#priorityList {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-}
-
-/* SCROLLBAR */
-
-.Assigned-Priorities::-webkit-scrollbar {
-    width: 6px;
-}
-
-.Assigned-Priorities::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.3);
-    border-radius: 10px;
-}
-
-/* ==========================================
-   MOBILE RESPONSIVENESS
-========================================== */
-
-@media screen and (max-width: 768px) {
-
-    .Priority-layout {
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
-
-        width: calc(100% - 30px);
-        max-width: 500px;
-
-        margin: 100px auto 25px;
-
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .Priority-layout .Priorities {
-        width: 100%;
-        height: auto;
-        min-height: 0;
-        margin: 0;
-    }
-
-    .Assigned-Priorities {
-        width: 100%;
-        height: auto;
-        max-height: 500px;
-    }
-
-}
-
-/* ==========================================
-   SMALL PHONES
-========================================== */
-
-@media screen and (max-width: 380px) {
-
-    .Priority-layout {
-        width: calc(100% - 20px);
-        margin-top: 90px;
-    }
-
-    .Priority-layout .Priorities {
-        padding: 14px;
-    }
-
-    .Assigned-Priorities {
-        padding: 14px;
-    }
-
-}
-
-/* ==========================================
-   TABLETS
-========================================== */
-
-@media screen and (min-width: 769px) and (max-width: 1024px) {
-
     .Priority-layout {
         width: calc(100% - 40px);
         gap: 15px;
@@ -1043,6 +1071,4 @@ body{
     .Priority-layout .Priorities {
         height: 600px;
     }
-
 }
-
