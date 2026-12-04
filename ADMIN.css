@@ -13,7 +13,7 @@ html, body {
 
 body{
     overflow-y: hidden;
-    background: linear-gradient(to bottom, #0f172a, #1e3a8a, #312e81);
+    background: #f3eee3;
 }
 
 .Admin-logo{
@@ -68,7 +68,7 @@ body{
     background: rgba(255, 255, 255, 0.15);
     border: 1px solid rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(10px);
-    color: white;
+    color: #111111;
     cursor: pointer;
     transition: 0.3s ease;
     width: max-content;
