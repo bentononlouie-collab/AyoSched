@@ -3093,9 +3093,9 @@ input:-webkit-autofill:focus{
     width: 100%;
     height: 46px;
     padding: 0 14px;
-    background: #ffffff;
-    color: #263b68;
-    border: 1px solid #d5e1f0;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 12px;
     font-size: 14px;
     font-weight: 500;
