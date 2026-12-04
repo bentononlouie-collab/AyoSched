@@ -3080,55 +3080,53 @@ input:-webkit-autofill:focus{
 }
 
 
-/* =================================
-   ADD SCHEDULE - DATE PICKER
-================================= */
+/* ==========================================
+   ADD SCHEDULE - DATE PICKER DESIGN
+========================================== */
 
 #scheduleDate {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 15px;
+    height: 46px;
+    padding: 0 14px;
 
-    background: rgba(255, 255, 255, 0.95);
-    color: #1e293b;
+    background: #ffffff;
+    color: #263b68;
 
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
+    border: 1px solid #d5e1f0;
+    border-radius: 12px;
 
-    font-family: inherit;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
     font-weight: 500;
 
-    cursor: pointer;
     outline: none;
+    cursor: pointer;
 
-    transition: border-color 0.25s ease,
-                box-shadow 0.25s ease,
-                background 0.25s ease;
+    transition: all 0.25s ease;
 }
 
 #scheduleDate:hover {
-    border-color: #60a5fa;
+    border-color: #3978c9;
+    box-shadow: 0 3px 10px rgba(57, 120, 201, 0.10);
 }
 
 #scheduleDate:focus {
-    border-color: #3b82f6;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 /* Calendar icon */
 #scheduleDate::-webkit-calendar-picker-indicator {
     cursor: pointer;
-    opacity: 0.75;
-    transition: opacity 0.2s ease;
+    width: 19px;
+    height: 19px;
+    opacity: 0.8;
+    filter: invert(30%) sepia(70%) saturate(900%)
+            hue-rotate(185deg) brightness(90%);
+    transition: 0.2s ease;
 }
 
 #scheduleDate::-webkit-calendar-picker-indicator:hover {
     opacity: 1;
-}
-
-/* Placeholder / empty date appearance */
-#scheduleDate:invalid {
-    color: #64748b;
+    transform: scale(1.1);
 }
