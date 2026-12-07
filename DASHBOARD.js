@@ -410,23 +410,24 @@ document.addEventListener("click", unlockNotificationAudio, { once: true });
 function playNotificationSound(){
     if(!notificationAudio || notificationAudio.state !== "running") return;
 
-    const oscillator = notificationAudio.createOscillator();
-    const gain = notificationAudio.createGain();
+    for(let i = 0; i < 3; i++){
+        const startTime = notificationAudio.currentTime + (i * 0.6);
 
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(880, notificationAudio.currentTime);
+        const oscillator = notificationAudio.createOscillator();
+        const gain = notificationAudio.createGain();
 
-    gain.gain.setValueAtTime(0.25, notificationAudio.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        notificationAudio.currentTime + 0.4
-    );
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(880, startTime);
 
-    oscillator.connect(gain);
-    gain.connect(notificationAudio.destination);
+        gain.gain.setValueAtTime(0.25, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.4);
 
-    oscillator.start();
-    oscillator.stop(notificationAudio.currentTime + 0.4);
+        oscillator.connect(gain);
+        gain.connect(notificationAudio.destination);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + 0.4);
+    }
 }
 
 function testNotificationSound(){
