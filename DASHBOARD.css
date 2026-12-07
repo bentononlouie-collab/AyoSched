@@ -3892,25 +3892,6 @@ input:-webkit-autofill:focus {
     display: none !important;
 }
 
-.custom-time-trigger {
-    width: 100%;
-    height: 100%;
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 14px;
-    border: none;
-    background: transparent;
-    color: white;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: left;
-    border-radius: 12px;
-    transition: background 0.2s ease;
-}
-
 .custom-time-trigger:hover {
     background: rgba(255,255,255,0.08);
 }
