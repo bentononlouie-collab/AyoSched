@@ -69,28 +69,94 @@
                 <option value = ""> Select Schedule Type </option>
             </select>
         </div>
-        <h1 class = "ADD-TITLE6"> Start Time </h1>
-        <div class = "ADD-START">
-            <input type = "time" id = "startTime">
+        <h1 class="ADD-TITLE6">Start Time</h1>
+<div class="ADD-START">
+    <div class="custom-time-picker" data-time-picker>
+        <input type="hidden" id="startTime">
+
+        <button type="button" class="time-picker-trigger">
+            <span data-time-value>Select Start Time</span>
+            <i class="fa-regular fa-clock"></i>
+        </button>
+
+        <div class="time-picker-panel">
+            <div class="time-picker-columns">
+                <div class="time-column">
+                    <label>Hour</label>
+                    <div class="time-options" data-hours></div>
+                </div>
+
+                <div class="time-column">
+                    <label>Minute</label>
+                    <div class="time-options" data-minutes></div>
+                </div>
+
+                <div class="time-column">
+                    <label>Period</label>
+                    <div class="time-options period-options">
+                        <button type="button" data-period="AM">AM</button>
+                        <button type="button" data-period="PM">PM</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-picker-footer">
+                <button type="button" class="time-cancel">Cancel</button>
+                <button type="button" class="time-confirm">Confirm</button>
+            </div>
         </div>
-        <h1 class = "ADD-TITLE7"> End Time </h1>
-        <div class = "ADD-END">
-            <input type = "time" id = "endTime">
+    </div>
+</div>
+
+<h1 class="ADD-TITLE7">End Time</h1>
+<div class="ADD-END">
+    <div class="custom-time-picker" data-time-picker>
+        <input type="hidden" id="endTime">
+
+        <button type="button" class="time-picker-trigger">
+            <span data-time-value>Select End Time</span>
+            <i class="fa-regular fa-clock"></i>
+        </button>
+
+        <div class="time-picker-panel">
+            <div class="time-picker-columns">
+                <div class="time-column">
+                    <label>Hour</label>
+                    <div class="time-options" data-hours></div>
+                </div>
+
+                <div class="time-column">
+                    <label>Minute</label>
+                    <div class="time-options" data-minutes></div>
+                </div>
+
+                <div class="time-column">
+                    <label>Period</label>
+                    <div class="time-options period-options">
+                        <button type="button" data-period="AM">AM</button>
+                        <button type="button" data-period="PM">PM</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-picker-footer">
+                <button type="button" class="time-cancel">Cancel</button>
+                <button type="button" class="time-confirm">Confirm</button>
+            </div>
         </div>
+    </div>
+</div>
         <h1 class = "ADD-TITLE8"> Description </h1>
         <div class = "ADD-DESCRIPTION">
             <input type = "text" id = "description" placeholder = "Task description or details...">
         </div>
-        <div class = "ADD-BUTTON">
-            <form action = "">
-                <button type = "submit"> + Add Schedule </button>
-            </form>
-        </div>
-        <div class = "CLEAR-BUTTON">
-            <form action = "">
-                <button href = "#"> + Clear </button>
-            </form>
-        </div>
+       <div class="ADD-BUTTON">
+    <button type="submit">+ Add Schedule</button>
+</div>
+
+<div class="CLEAR-BUTTON">
+    <button type="reset">+ Clear</button>
+</div>
     </div>
     </form>
     <div class = "MAIN">
