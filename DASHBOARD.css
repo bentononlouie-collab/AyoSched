@@ -3087,14 +3087,6 @@ input:-webkit-autofill:focus{
    ========================================== */
 
 /* MAIN BACKGROUND */
-body {
-    background: linear-gradient(
-        135deg,
-        #111827,
-        #172554,
-        #312e81
-    );
-}
 
 /* HEADER */
 .CONTAINER1 {
