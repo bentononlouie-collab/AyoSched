@@ -3087,6 +3087,11 @@ input:-webkit-autofill:focus{
    ========================================== */
 
 /* MAIN BACKGROUND */
+body {
+    background: url("900064213_1687162726147057_8388703811335565039_n.jpg") no-repeat center center fixed;
+    background-size: cover;
+    
+}
 
 /* HEADER */
 .CONTAINER1 {
