@@ -2257,7 +2257,7 @@ input:-webkit-autofill:focus{
 
     .NEXT-CLASS{
         position: absolute;
-        top: 170px;
+        top: 190px;
         right: auto;
         left: 5px;
         bottom: auto;
@@ -2266,10 +2266,11 @@ input:-webkit-autofill:focus{
         margin: 0;
         box-sizing: border-box;
     }
+
     .DEADLINE {
-        position: relative;
-        top: auto;
-        right: auto;
+        position: absolute;
+        top: 190px;
+        right: 5px;
         left: auto;
         bottom: auto;
         width: calc(50% - 7px);
