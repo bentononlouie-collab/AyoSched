@@ -2243,8 +2243,29 @@ input:-webkit-autofill:focus{
         box-sizing: border-box;
     }
 
-    .CLASS-TODAY,
-    .NEXT-CLASS,
+    .CLASS-TODAY{
+        position: absolute;
+        top: 70px;
+        right: 5px;
+        left: auto;
+        bottom: auto;
+        width: calc(50% - 7px);
+        height: 115px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .NEXT-CLASS{
+        position: absolute;
+        top: 100px;
+        right: auto;
+        left: 5px;
+        bottom: auto;
+        width: calc(50% - 7px);
+        height: 115px;
+        margin: 0;
+        box-sizing: border-box;
+    }
     .DEADLINE {
         position: relative;
         top: auto;
