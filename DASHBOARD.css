@@ -2232,7 +2232,7 @@ input:-webkit-autofill:focus{
 
    
     .REMAIN-SUBJECT{
-        position: relative;
+        position: absolute;
         top: 10px;
         right: auto;
         left: auto;
