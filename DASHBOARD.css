@@ -2233,9 +2233,9 @@ input:-webkit-autofill:focus{
    
     .REMAIN-SUBJECT{
         position: absolute;
-        top: 10px;
+        top: 15px;
         right: auto;
-        left: auto;
+        left: 5px;
         bottom: auto;
         width: calc(50% - 7px);
         height: 115px;
