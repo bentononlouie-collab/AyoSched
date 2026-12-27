@@ -2359,7 +2359,7 @@ input:-webkit-autofill:focus{
         left: auto;
         right: auto;
         bottom: auto;
-        top: 220px;
+        top: 210px;
         width: calc(100% - 20px);
         height: 650px;
         min-height: 500px;
